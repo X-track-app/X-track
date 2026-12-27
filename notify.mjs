@@ -12,20 +12,34 @@ export function tid(datum,klocka,tz){
   const skillnad=t=>Date.parse(f.format(t).replace(' ','T')+'Z')-t;
   return gissning-skillnad(gissning-skillnad(gissning));
 }
-const dagenFöre=d=>new Date(Date.parse(d+'T12:00:00Z')-864e5).toISOString().slice(0,10);
+const DYGN=864e5,TIMME=36e5;
+const plusDagar=(d,n)=>new Date(Date.parse(d+'T12:00:00Z')+n*DYGN).toISOString().slice(0,10);
+const datumOk=d=>/^\d{4}-\d\d-\d\d$/.test(d||'');
+const TYST=4; // dagar utan avbockat pass innan Piko blir ledsen
 
 export function attSkicka(prov,nu,tz){
-  const ut=[];
+  const ut=[],idag=new Intl.DateTimeFormat('sv-SE',{timeZone:tz,dateStyle:'short'}).format(nu);
+  const lägg=(key,när,title,body,max=GAMMAL)=>{if(när<=nu&&nu-när<max)ut.push({key,title,body,tag:key})};
+  let senast=0;const missade=[];
   for(const [id,e] of prov){
-    if(!/^\d{4}-\d\d-\d\d$/.test(e.date||''))continue;
+    if(!datumOk(e.date))continue;
     const ord=(e.kind?e.kind==='diagnos':/diagnos/i.test(`${e.subject} ${e.topic}`))?'Diagnos':'Prov';
-    const lägg=(key,när,title,body)=>{if(när<=nu&&nu-när<GAMMAL)ut.push({key,title,body,tag:key})};
-    lägg(`e-${id}-${e.date}`,tid(dagenFöre(e.date),'18:00',tz),`${ord} imorgon`,`${e.subject}${e.time?' kl. '+e.time:''}`);
+    // 1. Morgonen dagen före provet
+    lägg(`m-${id}-${e.date}`,tid(plusDagar(e.date,-1),'07:00',tz),`${ord} imorgon: ${e.subject}`,e.time?`Börjar kl. ${e.time}. Ta en lugn repetition idag.`:'Ta en lugn repetition idag.');
     for(const s of e.sessions||[]){
-      if(s.done||!/^\d{4}-\d\d-\d\d$/.test(s.date||''))continue;
-      const kl=s.time||'17:00';
-      lägg(`s-${s.id}-${s.date}-${kl}`,tid(s.date,kl,tz),`Dags att plugga ${e.subject}`,s.what||`Piko väntar. ${s.min||45} minuter.`);
+      if(!datumOk(s.date))continue;
+      const kl=s.time||'17:00',start=tid(s.date,kl,tz);
+      if(s.done){senast=Math.max(senast,Number(new Date(s.doneAt||start))||0);continue}
+      if(s.date<idag&&e.date>=idag)missade.push(start);
+      // 2. En timme före passet. Skickas inte om det redan gått en timme sedan start.
+      lägg(`s-${s.id}-${s.date}-${kl}`,start-TIMME,`Plugga ${e.subject} kl. ${kl}`,s.what||`Piko väntar på dig. ${s.min||45} minuter.`,2*TIMME);
     }
+  }
+  // 3. Ledsen Piko: missade pass och inget avbockat på flera dagar. En gång per tyst period, kl. 16.
+  const efter=missade.filter(t=>t>senast);
+  if(efter.length){
+    const sedan=senast||Math.min(...efter);
+    if(nu-sedan>=TYST*DYGN)lägg(`p-${sedan}`,tid(idag,'16:00',tz),'Piko är ledsen 🥺','Ni har inte pluggat ihop på ett tag. Ett kort pass räcker för att göra Piko glad.');
   }
   return ut;
 }
