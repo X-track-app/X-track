@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="X-track">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png?v=2">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <style>
 /* Svart grund, blå fält. Nästa prov är alltid den stora blå boxen. */
@@ -32,7 +32,9 @@ a.btn{color:inherit;text-decoration:none}.btn.main{background:var(--blue);color:
 #intro{position:fixed;inset:0;z-index:20;animation:out .4s 6s forwards}
 #ibg{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,#13265c 0,#0a1024 34%,var(--bg) 68%)}
 #ic{position:absolute;inset:0 0 8%;display:grid;place-items:center}#ic>*{grid-area:1/1}
-#ix{width:138px;height:138px;will-change:transform;position:relative;z-index:1}
+#iw{position:relative;width:138px;height:138px;will-change:transform;z-index:1}#ix{position:absolute;inset:0;width:138px;height:138px}
+#ig{width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,#3d74ff73,#2459ec2b 52%,#2459ec00);opacity:0}#ir{width:150px;height:150px;border-radius:50%;border:1.5px solid #a9c6ff;opacity:0}
+#ik{position:absolute;left:50%;top:-62px;width:112px;margin-left:-56px;height:150px;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 56%,50% 88%,0 56%)}#ik .vän{transform:translateY(120%);transition:none}
 #il{display:flex;align-items:baseline;font-size:54px;font-weight:700;line-height:1;letter-spacing:-.03em}
 #ib{width:.7em;height:.7em}#itw{overflow:hidden;transform-origin:0 0;padding-left:.05em}#it{display:block;opacity:0}
 #ip{margin-top:128px;color:var(--soft);font-size:17px;font-weight:500;opacity:0}
@@ -41,7 +43,7 @@ a.btn{color:inherit;text-decoration:none}.btn.main{background:var(--blue);color:
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
 @media(prefers-reduced-motion:reduce){#intro{display:none}#intro~main #wm{opacity:1}}
 </style>
-<div id="intro" aria-hidden="true"><div id="ibg"></div><div id="ic"><canvas id="ix"></canvas><div id="il"><span id="ib"></span><span id="itw"><span id="it">-track</span></span></div><p id="ip">Din lugna provkompis</p></div></div>
+<div id="intro" aria-hidden="true"><div id="ibg"></div><div id="ic"><i id="ig"></i><i id="ir"></i><div id="iw"><div id="ik"></div><canvas id="ix"></canvas></div><div id="il"><span id="ib"></span><span id="itw"><span id="it">-track</span></span></div><p id="ip">Din lugna provkompis</p></div></div>
 <style>
 #login{position:fixed;inset:0;z-index:10;background:var(--bg);overflow:auto;padding:calc(40px + env(safe-area-inset-top)) 20px 40px}
 #login[hidden]{display:none}#login form{max-width:380px;margin:0 auto;padding:0}#login form::before{display:none}#login p{color:var(--soft)}#login .err{color:#ff9d94}
@@ -134,9 +136,11 @@ form .rate button{background:#06080c}.rate button:active{transform:scale(.95)}
 .br{transform-origin:60px 102px;animation:breath 6s ease-in-out infinite;animation-delay:var(--t,0s)}.sh{transform-origin:60px 104px;animation:shade 6s ease-in-out infinite;animation-delay:var(--t,0s)}
 .pl{transform-origin:60px 32px;animation:sway 6s ease-in-out infinite;animation-delay:var(--t,0s)}
 .pl g{transform-origin:60px 30px;transform:scale(0);transition:transform 1.4s cubic-bezier(.2,1.3,.4,1)}.pl g.on{transform:none}
-.vän .f{transition:opacity .35s}.vän .aw,.vän .gl{opacity:0}.vän .ck{opacity:.35;transition:opacity .6s}
+.vän .f{transition:opacity .35s}.vän .aw,.vän .gl,.vän .sd{opacity:0}.vän .ck{opacity:.35;transition:opacity .6s}
 .awake .aw,.happy .gl{opacity:1!important}.awake .re,.happy .re,.awake.happy .aw{opacity:0!important}.happy .ck,.klar .ck{opacity:.85}
-.pu{transition:transform .35s}.zz{animation:zz 6s ease-in-out infinite;animation-delay:var(--t,0s)}.awake .zz,.happy .zz{visibility:hidden}
+.pu{transition:transform .35s}.zz{animation:zz 6s ease-in-out infinite;animation-delay:var(--t,0s)}.awake .zz,.happy .zz,.sad .zz{visibility:hidden}
+.sad .sd{opacity:1!important}.sad .re,.sad .aw,.sad.happy .sd,.sad.happy .aw{opacity:0!important}.sad .br,.sad .sh{animation-duration:8s}.sad .pl{animation-name:häng}.sad .ck{opacity:.12}.pal.sad{background:linear-gradient(110deg,#1a2238,#121824 62%)}.sad .vän{filter:saturate(.78)}.sad.happy .vän{filter:none}
+.tår{animation:tår 6s ease-in infinite;animation-delay:var(--t,0s)}@keyframes häng{0%,100%{transform:rotate(26deg) translateY(2px)}50%{transform:rotate(31deg) translateY(1px)}}@keyframes tår{0%,30%{opacity:0;transform:translateY(-3px)}45%{opacity:.95}80%{opacity:.95;transform:translateY(8px)}100%{opacity:0;transform:translateY(15px)}}
 @keyframes breath{0%,100%{transform:scale(1)}50%{transform:scale(1.045,1.085)}}
 @keyframes shade{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 @keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translateY(-6px)}}
@@ -146,7 +150,7 @@ form .rate button{background:#06080c}.rate button:active{transform:scale(.95)}
 @keyframes inn{0%,42%,100%{opacity:1}49%,93%{opacity:0}}@keyframes ut{0%,50%{opacity:0}57%,86%{opacity:1}93%,100%{opacity:0}}
 .siff{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.siff div{background:#06080c;border-radius:16px;padding:12px 14px}.siff b{display:block;font-size:24px;line-height:1.2}.siff span{color:var(--soft);font-size:14px}
 .minne{color:var(--soft)}.minne li{display:flex;justify-content:space-between;gap:12px;padding:8px 0}.minne li+li{border-top:1px solid var(--line)}.minne b{color:var(--ink);font-weight:500}
-.card>.lamp{position:static;margin:2px 2px 0 0}.card{--lx:36px}.tray{flex:none;width:44px;height:44px;border-radius:14px;background:#ffffff0d;color:var(--sky);display:grid;place-items:center}
+.card>.lamp{position:relative;top:0;right:0;margin:2px 2px 0 0}.card{--lx:36px}.tray{flex:none;width:44px;height:44px;border-radius:14px;background:#ffffff0d;color:var(--sky);display:grid;place-items:center}
 /* Rörelse */
 .enter>*{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}.enter>:nth-child(2){animation-delay:.06s}.enter>:nth-child(3){animation-delay:.12s}.enter>:nth-child(4){animation-delay:.18s}.enter>:nth-child(n+5){animation-delay:.24s}
 .next,.card,.btn{transition:transform .35s cubic-bezier(.2,.8,.2,1)}.next:active,.card:active{transform:scale(.975)}.btn:active{transform:scale(.95)}
@@ -163,13 +167,26 @@ form .rate button{background:#06080c}.rate button:active{transform:scale(.95)}
 .month{background:var(--face);box-shadow:var(--edge);border-radius:24px;padding:14px}
 .mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.mh h2::first-letter{text-transform:uppercase}
 .mh button{width:44px;height:44px;display:grid;place-items:center;border-radius:12px}
-.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
-.days span{font-size:13px;color:var(--soft);padding:6px 0}
-.day{min-height:48px;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:500;line-height:1.1;gap:4px;border:2px solid transparent}
-.day::after{content:"";width:6px;height:6px;border-radius:50%}.day.plug::after{background:var(--sky)}
-.day.prov{background:var(--blue);color:#fff;font-weight:700}.day.prov.plug::after{background:#fff}
-.day.prov.hard{background:#c4202f}.day.now{color:var(--sky);font-weight:700}.day.prov.now{color:#fff}.day[aria-pressed=true]{border-color:var(--ink)}
-.key{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--soft);font-size:14px;margin:12px 6px 4px}.key span{display:flex;align-items:center;gap:7px}.key i{width:12px;height:12px;border-radius:4px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.days>span{font-size:13px;color:var(--soft);padding:6px 0}
+.day{position:relative;height:50px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.1;transition:background .3s,box-shadow .3s}
+.day b{font-weight:500}.day small{font-size:11px;font-weight:600;line-height:1.2}.day>i{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center;gap:3px}.day u{width:6px;height:6px;border-radius:50%;background:var(--sky)}.day u.ok,.kd.ok{background:#7fddba!important}
+.day.förbi b{color:#8792a8}.day.now b{color:var(--sky);font-weight:700}
+.day.prov{background:linear-gradient(170deg,#4478f8,var(--blue))}.day.prov b{color:#fff;font-weight:700}.day.prov.förbi{background:#24356d}.day.prov>i{bottom:auto;top:5px;justify-content:flex-end;padding-right:6px}.day.prov u{background:#fff}
+.day[aria-pressed=true]{box-shadow:inset 0 0 0 2px #fff}.day[aria-pressed=true]:not(.prov){background:#ffffff12}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--soft);font-size:14px;margin:14px 6px 2px}.key span{display:flex;align-items:center;gap:7px}.key .kp{width:16px;height:16px;border-radius:5px;background:var(--blue)}.key .kd{width:7px;height:7px;border-radius:50%;background:var(--sky)}
+.lab{color:var(--soft);font-weight:600;font-size:15px;margin:18px 0 8px}#dag .sec+.lab{margin-top:0}
+.go{display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px;min-height:68px;color:inherit;text-decoration:none;transition:transform .35s cubic-bezier(.2,.8,.2,1)}.go:active{transform:scale(.975)}.go>svg{color:var(--soft)}.gt{flex:1}.gt b,.gt span{display:block}.gt b{font-weight:600;line-height:1.3}.gt span{color:var(--soft);font-size:14px}
+.stor-go{margin-top:12px;background:linear-gradient(110deg,#1a2c62,#121824 78%)}.stor-go .tray{background:var(--blue);color:#fff}
+/* Alla prov */
+.rub{margin:2px 0 18px}.pg{display:grid;gap:14px}@media(min-width:760px){.pg{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+.px{position:relative;background:var(--face);border-radius:24px;overflow:hidden}.px::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff14;pointer-events:none}div.t>b::first-letter{text-transform:uppercase}.pxh{display:flex;gap:14px;padding:18px 16px;color:inherit;text-decoration:none;--lx:40px}.pxh.l1,.pxh.l2,.pxh.l3{padding-right:76px;--lx:40px}
+.pxh .tile{width:58px;height:64px;background:linear-gradient(170deg,#4478f8,var(--blue))}.pxh .tile b{font-size:25px}.pxh .tile small{color:#fff}
+.pxh .cb>*{display:block;padding:0!important}.pxh .d{color:var(--sky);font-weight:600;font-size:14px}.pxh h2{font-size:22px;line-height:1.2;letter-spacing:-.015em}.pxh p{color:var(--soft);font-size:15px}
+.pxh.l3{background:#11151d}.pxh.l2{background:radial-gradient(circle at calc(100% - 40px) 40px,#5a4212 0,#5a421200 130px)}.pxh.l1{background:radial-gradient(circle at calc(100% - 40px) 40px,#1c3164 0,#1c316400 130px)}
+.fold{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:0 16px;border-top:1px solid var(--line);background:#ffffff08;position:relative}.fold svg{color:var(--sky)}.fold b{font-weight:600;flex:1}.fold span{color:var(--soft);font-size:14px}
+.pil{transition:transform .4s cubic-bezier(.2,.8,.2,1)}.pil svg{color:var(--soft)}.fold[aria-expanded=true] .pil{transform:rotate(180deg)}
+.fb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}.fb.on{grid-template-rows:1fr}.fb>div{overflow:hidden}.fb ul{padding:0 16px 6px;border-top:1px solid var(--line);opacity:0;transition:opacity .35s}.fb.on ul{opacity:1}
 </style>
   <div id="view" aria-live="off"><p class="note">Hämtar dina prov…</p></div>
 </main>
@@ -222,7 +239,7 @@ const dia=e=>e?.kind?e.kind==='diagnos':/diagnos/i.test((e?.subject||'')+' '+(e?
 const ord=e=>dia(e)?'Diagnos':'Prov',best=e=>dia(e)?'Diagnosen':'Provet';
 const mins=m=>{m=+m||0;const h=Math.floor(m/60),r=m%60;return [h&&h+' h',(r||!h)&&r+' min'].filter(Boolean).join(' ')};
 const svg=(d,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
-const I={check:'M4 10.5l4 4 8-9',back:'M12 4l-6 6 6 6',fwd:'M8 4l6 6-6 6',pen:'M4 16l1-4 8-8 3 3-8 8-4 1z',not:'M7 15.5V4.5l9-2v11M7 15.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM16 13.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z'};
+const I={ut:'M7 5h8v8M15 5L5 15',ner:'M5 8l5 5 5-5',bok:'M10 5.5C8.5 4 6 3.5 3 3.5v11.500c3 0 5.500.5 7 2 1.500-1.500 4-2 7-2V3.500c-3 0-5.500.5-7 2zM10 5.500V17',lista:'M7.500 5H17M7.500 10H17M7.500 15H17M3.500 5h.01M3.500 10h.01M3.500 15h.01',check:'M4 10.5l4 4 8-9',back:'M12 4l-6 6 6 6',fwd:'M8 4l6 6-6 6',pen:'M4 16l1-4 8-8 3 3-8 8-4 1z',not:'M7 15.5V4.5l9-2v11M7 15.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM16 13.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z'};
 
 // ---- Data: ett dokument per prov, i användarens egen privata del ----
 let col=null,live=false,loaded=false,dead=false,base=new Map(),pend=new Map(),chain=new Map(),tok=0;
@@ -254,53 +271,36 @@ const rate=(v,at)=>`<div class="rate" role="group" aria-label="Hur svårt känns
 
 // ---- Ljud: allt skapas i webbläsaren och startar först när man trycker ----
 const still=matchMedia('(prefers-reduced-motion:reduce)');
-let S={bg:'toner',tap:true,vol:60};try{S={...S,...JSON.parse(localStorage.getItem('xtrack-ljud')||'{}')}}catch{}
-let ac,out,verb,bgG,bgStop=null,bgOn='',spot=false; // spot: Spotify är öppnat, så bakgrunden är tyst
+let S={tap:true};try{S.tap=JSON.parse(localStorage.getItem('xtrack-ljud')||'{}').tap!==false}catch{}
+let ac,out,verb,sov;
 function audio(){
   if(!ac){
     const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
     try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch{} // blandas med annan musik
-    ac=new C();out=ac.createGain();out.connect(ac.destination);
-    verb=ac.createConvolver();const n=ac.sampleRate*2.6|0,b=ac.createBuffer(2,n,ac.sampleRate);
+    ac=new C();out=ac.createGain();out.gain.value=.6;out.connect(ac.destination);
+    verb=ac.createConvolver();const n=ac.sampleRate*1.8|0,b=ac.createBuffer(2,n,ac.sampleRate);
     for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**3}
-    verb.buffer=b;const w=ac.createGain();w.gain.value=.5;verb.connect(w).connect(out);
-    bgG=ac.createGain();bgG.connect(out);bgG.connect(verb);
+    verb.buffer=b;const w=ac.createGain();w.gain.value=.45;verb.connect(w).connect(out);
   }
-  out.gain.value=S.vol/100;if(ac.state!=='running')ac.resume().catch(()=>{});return ac;
+  if(ac.state!=='running')ac.resume().catch(()=>{});
+  clearTimeout(sov);sov=setTimeout(()=>ac?.suspend().catch(()=>{}),4500); // vilar när inget hörs
+  return ac;
+}
+function tyst(){ // appen lämnas: tona ut direkt och stäng av helt, så inget hörs efteråt
+  if(!ac)return;const a=ac,t=a.currentTime;ac=null;clearTimeout(sov);
+  try{out.gain.cancelScheduledValues(t);out.gain.setTargetAtTime(0,t,.012)}catch{}
+  setTimeout(()=>a.close().catch(()=>{}),70);
 }
 function ton(f,at,len,g,to,att=.012){
   const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+at;o.type='sine';o.frequency.value=f;
   v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+att);v.gain.exponentialRampToValueAtTime(.0001,t+len);
   o.connect(v);v.connect(to||out);if(!to)v.connect(verb);o.start(t);o.stop(t+len+.05);
 }
-const J={tap:[[523,0,.18,.07]],open:[[392,0,.4,.07],[587,.06,.5,.06]],ok:[[523,0,.5,.09],[659,.08,.5,.08],[784,.16,.9,.08]],tick:[[659,0,.4,.1],[988,.08,.8,.08]],off:[[440,0,.3,.06]],del:[[440,0,.4,.07],[330,.1,.6,.07]],glad:[[523,0,.9,.07],[659,.14,.9,.07],[784,.28,1.1,.07],[1047,.42,1.5,.05]],pip:[[587,0,.5,.06],[698,.09,.7,.05]],l1:[[523,0,.9,.09],[784,.05,.9,.05]],l2:[[440,0,.7,.09],[523,.12,.8,.08]],l3:[[330,0,.6,.11],[247,.2,.9,.11]]};
+const J={tap:[[523,0,.18,.07]],open:[[392,0,.4,.07],[587,.06,.5,.06]],ok:[[523,0,.5,.09],[659,.08,.5,.08],[784,.16,.9,.08]],tick:[[659,0,.4,.1],[988,.08,.8,.08]],off:[[440,0,.3,.06]],del:[[440,0,.4,.07],[330,.1,.6,.07]],glad:[[523,0,.9,.07],[659,.14,.9,.07],[784,.28,1.1,.07],[1047,.42,1.5,.05]],pip:[[587,0,.5,.06],[698,.09,.7,.05]],trist:[[440,0,.6,.06],[392,.2,.7,.055],[330,.42,1,.05]],växa:[[523,0,.8,.06],[659,.1,.8,.06],[784,.2,.9,.06],[988,.3,1,.05],[1319,.42,1.5,.035]],ner:[[523,0,.25,.05],[440,.05,.3,.045]],l1:[[523,0,.9,.09],[784,.05,.9,.05]],l2:[[440,0,.7,.09],[523,.12,.8,.08]],l3:[[330,0,.6,.11],[247,.2,.9,.11]]};
 const play=k=>{if(S.tap&&audio())J[k].forEach(a=>ton(...a))};
-function noise(sec,brown){const n=ac.sampleRate*sec|0,x=ac.sampleRate/2|0,raw=new Float32Array(n+x);let l=0;
-  for(let i=0;i<n+x;i++){const w=Math.random()*2-1;if(brown){l=(l+.02*w)/1.02;raw[i]=l*3.2}else raw[i]=w*.5}
-  const b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++){const k=i<x?i/x:1;d[i]=i<x?raw[i]*Math.sqrt(k)+raw[n+i]*Math.sqrt(1-k):raw[i]}
-  const s=ac.createBufferSource();s.buffer=b;s.loop=true;return s}
-function bgSync(){ // bakgrundsljud
-  const B=spot?'av':S.bg;if(!ac||bgOn===B)return;bgStop?.();bgStop=null;bgOn=B;if(B==='av')return;
-  const g=ac.createGain(),t=ac.currentTime,nodes=[];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+2.5);g.connect(bgG);let iv;
-  const filt=(type,f)=>{const b=ac.createBiquadFilter();b.type=type;b.frequency.value=f;return b};
-  if(B==='toner'){
-    const ch=[[131,196,262,330],[110,165,262,392],[147,220,294,349],[98,196,247,294]];let i=0;
-    const step=()=>{if(ac.state!=='running')return;const c=ch[i++%4];c.forEach((f,k)=>ton(f,k*.35,9,.05,g,2.5));[523,587,659,784,880].sort(()=>Math.random()-.5).slice(0,2).forEach((f,k)=>ton(f,2+k*2.4,3.5,.022,g,.3))};
-    setTimeout(()=>bgOn==='toner'&&bgStop===stop&&step(),60);iv=setInterval(step,7000);
-  }else if(B==='regn'){
-    const s=noise(5),v=ac.createGain();v.gain.value=.16;s.connect(filt('highpass',500)).connect(filt('lowpass',5200)).connect(v).connect(g);
-    s.start();const s2=noise(7,1),v2=ac.createGain();v2.gain.value=.5;s2.connect(v2).connect(g);s2.start();nodes.push(s,s2);
-  }else{
-    const s=noise(8,1),f=filt('lowpass',650),v=ac.createGain(),o=ac.createOscillator(),d=ac.createGain(),fd=ac.createGain();
-    v.gain.value=.75;d.gain.value=.55;fd.gain.value=380;o.frequency.value=.1;o.connect(d).connect(v.gain);o.connect(fd).connect(f.frequency);s.connect(f).connect(v).connect(g);s.start();o.start();nodes.push(s,o);
-  }
-  function stop(){clearInterval(iv);const t=ac.currentTime;g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(0,t,.25);setTimeout(()=>{nodes.forEach(n=>n.stop());g.disconnect()},1500)}
-  bgStop=stop;
-}
-const sndIcon=()=>{const on=S.bg!=='av'||S.tap;$('snd').innerHTML=svg(on?'M3 8v4h3l4 3.5V4.5L6 8zM13 7.5a4 4 0 0 1 0 5M15.5 5a7.5 7.5 0 0 1 0 10':'M3 8v4h3l4 3.5V4.5L6 8zM13.5 8l4 4M17.5 8l-4 4');$('snd').setAttribute('aria-label',on?'Ljud, på':'Ljud, av')};
-const sndSet=o=>{if(o.bg)spot=false;Object.assign(S,o);try{localStorage.setItem('xtrack-ljud',JSON.stringify(S))}catch{}sndIcon();if(audio())bgSync()};
-document.addEventListener('visibilitychange',()=>{if(ac)(document.hidden?ac.suspend():ac.resume()).catch(()=>{})});
-document.addEventListener('click',()=>{if((S.bg!=='av'||S.tap)&&audio())bgSync()},true);
+const sndIcon=()=>{$('snd').innerHTML=svg(S.tap?'M3 8v4h3l4 3.5V4.5L6 8zM13 7.5a4 4 0 0 1 0 5M15.5 5a7.5 7.5 0 0 1 0 10':'M3 8v4h3l4 3.5V4.5L6 8zM13.5 8l4 4M17.5 8l-4 4');$('snd').setAttribute('aria-label','Ljudeffekter');$('snd').setAttribute('aria-pressed',S.tap)};
+const sndSet=v=>{S.tap=v;try{localStorage.setItem('xtrack-ljud',JSON.stringify(S))}catch{}sndIcon();if(v)play('ok');else tyst();toast(v?'Ljudeffekter på':'Ljudeffekter av')};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)tyst()});addEventListener('pagehide',tyst);
 
 // ---- Kompisen: vilar och andas, blir glad av pluggpass och minns dem ----
 const STEG=[1,4,8,15,30],MER=['så gror något på mitt huvud','så får jag ett blad till','så får jag en knopp','så blommar jag','så är jag i full blom'];
@@ -310,7 +310,8 @@ const ansikte=`<svg class="vän" viewBox="0 -8 120 120" aria-hidden="true"><elli
 <path fill="url(#pg)" d="M60 30c25 0 41 18 44 41 3 22-13 33-44 33S13 93 16 71c3-23 19-41 44-41z"/><ellipse cx="42" cy="46" rx="10" ry="6" fill="#fff" opacity=".28" transform="rotate(-28 42 46)"/>
 <g class="ck"><ellipse cx="34" cy="78" rx="6.5" ry="4" fill="#ff9fc0"/><ellipse cx="86" cy="78" rx="6.5" ry="4" fill="#ff9fc0"/></g>
 <g fill="none" stroke="#0d1c4a" stroke-width="3" stroke-linecap="round"><g class="f re"><path d="M39 68q6 5 12 0M69 68q6 5 12 0M56 78q4 3 8 0"/></g><g class="f gl"><path d="M38 70q7-9 14 0M68 70q7-9 14 0"/><path fill="#0d1c4a" d="M51 76q9 2 18 0-2 11-9 11t-9-11z"/></g></g>
-<g class="f aw"><g class="pu"><circle cx="45" cy="68" r="5" fill="#0d1c4a"/><circle cx="75" cy="68" r="5" fill="#0d1c4a"/><circle cx="47" cy="66" r="1.7" fill="#fff"/><circle cx="77" cy="66" r="1.7" fill="#fff"/></g><path d="M54 78q6 5 12 0" fill="none" stroke="#0d1c4a" stroke-width="3" stroke-linecap="round"/></g></g>
+<g class="f aw"><g class="pu"><circle cx="45" cy="68" r="5" fill="#0d1c4a"/><circle cx="75" cy="68" r="5" fill="#0d1c4a"/><circle cx="47" cy="66" r="1.7" fill="#fff"/><circle cx="77" cy="66" r="1.7" fill="#fff"/></g><path d="M54 78q6 5 12 0" fill="none" stroke="#0d1c4a" stroke-width="3" stroke-linecap="round"/></g>
+<g class="f sd"><g fill="none" stroke="#0d1c4a" stroke-width="3" stroke-linecap="round"><path d="M36 62q6-1 11-6M84 62q-6-1-11-6M53 82q7-7 14 0"/></g><circle cx="45" cy="71" r="4.500" fill="#0d1c4a"/><circle cx="75" cy="71" r="4.500" fill="#0d1c4a"/><circle cx="46.500" cy="69.500" r="1.500" fill="#fff"/><circle cx="76.500" cy="69.500" r="1.500" fill="#fff"/><path class="tår" fill="#cfe4ff" d="M41 77c3 4 4 5.500 4 7.500a4 4 0 0 1-8 0c0-2 1-3.500 4-7.500z"/></g></g>
 <path class="zz" d="M98 28h9l-9 10h9" fill="none" stroke="#93b5ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const pal=document.createElement('div');pal.className='pal';pal.innerHTML=`<button id="palb" data-a="poke">${ansikte}</button><button class="pt" id="palt" data-a="pal"><b id="palm" role="status"></b><span id="pals"></span><i class="vx"><i style="width:0"></i></i></button>`;
 const palB=pal.children[0],palM=pal.querySelector('b'),palS=pal.querySelector('span'),namn=()=>'Piko';
@@ -318,18 +319,27 @@ const gjort=()=>all().flatMap(e=>e.sessions.filter(s=>s.done).map(s=>({e,s,d:s.d
 const summa=g=>{const k=cfg().kept||{};return {n:g.length+(+k.n||0),min:g.reduce((a,x)=>a+(+x.s.min||0),+k.min||0)}};
 const steg=n=>STEG.filter(x=>n>=x).length;
 const klä=(el,n)=>el.querySelectorAll('.pl>g').forEach((g,i)=>g.classList.toggle('on',i<steg(n)&&!(i===2&&n>=STEG[3])));
-let hold=0,holdT,moodT;
-function palText(g){
-  const t=today(),a=all().filter(e=>e.date>=t),ex=a.find(e=>e.date===t),td=a.flatMap(e=>e.sessions.filter(s=>s.date===t).map(s=>({e,s}))),q=td.filter(x=>!x.s.done).sort((x,y)=>(x.s.time||'').localeCompare(y.s.time||''))[0];
-  if(ex)return `${ord(ex)} i ${ex.subject} idag. Andas lugnt och ta en uppgift i taget.`;
-  if(q)return `Idag pluggar vi ${q.e.subject}${q.s.time?' kl. '+q.s.time:''}.`;
-  if(td.length||g[0]?.d===t)return 'Klart för idag. Nu vilar vi.';
-  if(g[0])return `Jag minns att du pluggade ${g[0].e.subject} ${near(g[0].d).toLowerCase()}.`;
-  return a.length?'Jag vilar tills vi ska plugga.':'Hej! Jag vilar här medan du planerar.';
+let hold=0,holdT,moodT,pi=0;
+// Samma regel som notisen: missade pass och inget avbockat på 4 dagar
+function ledsen(g){
+  const t=today(),senast=g[0]?Math.max(...g.map(x=>+day(x.d))):0,m=all().filter(e=>e.date>=t).flatMap(e=>e.sessions.filter(s=>!s.done&&s.date<t).map(s=>+day(s.date))).filter(x=>x>senast);
+  return !!m.length&&Date.now()-(senast||Math.min(...m))>=4*864e5;
 }
+function pepp(g){
+  const t=today(),a=all().filter(e=>e.date>=t),e=a[0],n=e?until(e.date):0,td=a.flatMap(e=>e.sessions.filter(s=>s.date===t).map(s=>({e,s}))),q=td.find(x=>!x.s.done);
+  if(ledsen(g))return ['Jag saknar våra pluggpass. Ska vi ta ett kort idag?','Femton minuter räcker för att göra mig glad.','Det gör inget att några pass missades. Vi börjar om idag.'];
+  if(!e)return ['Hej! Jag vilar här tills nästa prov.','Lägg in ett prov, så hjälps vi åt.'];
+  if(n===0)return ['Idag gäller det. Andas lugnt.','Ta en uppgift i taget. Du klarar det här.','Börja med det du kan, så släpper nerverna.'];
+  if(!q&&(td.length||g[0]?.d===t))return ['Klart för idag. Nu vilar vi.','Bra jobbat idag! Jag är stolt över dig.','Det du gjorde idag slipper du göra sen.'];
+  if(n===1)return ['Imorgon är det dags. Repetera lugnt.','Sov gott i natt, det hjälper minnet.','Du har kommit så här långt. Nu landar vi det.'];
+  if(q)return ['Dagens pass fixar vi tillsammans.','Börja med fem minuter, resten går lättare.','Lägg bort det som stör, så går det fortare.'];
+  if(n<=7)return lv(e)===3?['Det känns svårt nu, men vi tar en bit i taget.',`${n} dagar kvar. Lite varje dag räcker långt.`,'Det svåraste först, sedan blir resten lätt.']:[`${n} dagar kvar. Vi hinner det här.`,'Lite varje dag räcker långt.','Du har koll. Fortsätt i lugn takt.'];
+  return ['Gott om tid. Vi tar det lugnt.','Lite i taget blir mycket till slut.','Vila är också en del av plugget.'];
+}
+const palText=g=>{const l=pepp(g);return l[(Math.floor(Date.now()/864e5)+pi)%l.length]};
 const setM=t=>{if(palM.textContent===t)return;palM.textContent=t;if(!still.matches)palM.animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:450,easing:'ease-out'})};
 function palSync(){
-  const g=gjort(),{n}=summa(g),k=steg(n);klä(pal,n);pal.classList.toggle('klar',g[0]?.d===today());
+  const g=gjort(),{n}=summa(g),k=steg(n);klä(pal,n);pal.classList.toggle('klar',g[0]?.d===today());pal.classList.toggle('sad',ledsen(g));
   palB.setAttribute('aria-label','Klappa '+namn());
   if(Date.now()>=hold)setM(palText(g));
   pal.querySelector('.vx i').style.width=(k<5?(n-(STEG[k-1]||0))/(STEG[k]-(STEG[k-1]||0))*100:100)+'%';
@@ -339,12 +349,12 @@ const say=(t,ms)=>{hold=Date.now()+ms;setM(t);clearTimeout(holdT);holdT=setTimeo
 const mood=(c,ms)=>{pal.classList.remove('awake','happy');pal.classList.add(c);clearTimeout(moodT);moodT=setTimeout(()=>pal.classList.remove(c),ms)};
 let rad=0;const nästa=l=>l[rad++%l.length];
 function glad(before,after){
-  const up=steg(after)>steg(before);mood('happy',5200);
+  const up=steg(after)>steg(before);mood('happy',5200);play(up?'växa':'glad');
   say(up?['Titta, något gror!','Ett nytt blad. Tack vare dig.','En knopp! Vi är på väg.','Jag blommar!','Full blom. Så stolt över dig.'][steg(after)-1]:nästa(['Snyggt! Det där minns jag.','Ett pass till i minnet.','Nu blev jag glad.','Klart! Vi andas ut.']),5200);
   if(!still.matches)palB.firstElementChild.animate([{transform:'none'},{transform:'scale(1.08,.9)',offset:.15},{transform:'translateY(-14px) scale(.95,1.06)',offset:.42},{transform:'scale(1.06,.94)',offset:.7},{transform:'none'}],{duration:1100,easing:'ease-in-out',iterations:2});
 }
 function klapp(){
-  mood('awake',3600);say(nästa(['Hej! Skönt att du är här.','Andas in. Och ut.','Vi tar ett pass i taget.','Det kittlar lite.']),3600);play('pip');
+  pi++;hold=0;mood('awake',3600);setM(palText(gjort()));play(pal.classList.contains('sad')?'trist':'pip');
   if(!still.matches)palB.firstElementChild.animate([{transform:'none'},{transform:'scale(1.1,.88)',offset:.25},{transform:'scale(.96,1.05)',offset:.6},{transform:'none'}],{duration:750,easing:'ease-in-out'});
 }
 { // luta sig mot fingret, titta dit man pekar
@@ -356,8 +366,7 @@ function klapp(){
   },{passive:true});
   for(const n of ['pointerup','pointercancel'])addEventListener(n,()=>{x0=null;v.style.transform=''});
 }
-const spotUrl=()=>{const u=cfg().playlist;return safe(u)&&spotOk(u)?u:'https://open.spotify.com/playlist/37i9dQZF1DWZeKCadgRdKQ'};
-const spotOk=u=>/(^|\.)spotify\.(com|link)$/.test(host(u));
+const SPOT='https://open.spotify.com/';
 
 // ---- Vyer ----
 const now0=today();let calM=now0.slice(0,7)+'-01',calD=now0,shownDay=now0;
@@ -387,28 +396,40 @@ function vHome(){
     else if(nx)h+=`<div class="sec"><h2>Nästa pluggpass</h2></div><ul class="list">${sRow(nx.e,nx.s,2)}</ul>`;
     if(up.length>1)h+=`<div class="sec"><h2>Kommande</h2></div><div class="grid">${up.slice(1).map(card).join('')}</div>`;
   }
-  h+=`<div class="sec"><h2>Musik till plugget</h2></div><ul class="list"><li class="row"><span class="tray">${svg(I.not)}</span><a class="t" href="${esc(spotUrl())}" target="_blank" rel="noopener noreferrer" data-sp><b>Öppna Spotify</b><span>${spotUrl()===cfg().playlist?'Din spellista':'Djup koncentration, lugn musik utan sång'}</span></a><button class="edit" id="m-edit" aria-label="Byt spellista" data-a="music">${svg(I.pen)}</button></li></ul>`;
+  h+=`<div class="sec"><h2>Musik till plugget</h2></div><a class="list go" href="${SPOT}" target="_blank" rel="noopener noreferrer"><span class="tray">${svg(I.not)}</span><span class="gt"><b>Öppna Spotify</b></span>${svg(I.ut,18)}</a>`;
   if(old.length)h+=`<details id="old"${$('old')?.open?' open':''}><summary>Tidigare prov (${old.length})</summary><div class="grid">${old.map(card).join('')}</div></details>`;
   return h;
 }
 function vCal(){
-  const a=all(),f=day(calM),y=f.getFullYear(),m=f.getMonth(),pad=(f.getDay()+6)%7,len=new Date(y,m+1,0).getDate();
+  const a=all(),f=day(calM),y=f.getFullYear(),m=f.getMonth(),pad=(f.getDay()+6)%7,len=new Date(y,m+1,0).getDate(),t=today();
   const ex={},pl={};for(const e of a){(ex[e.date]??=[]).push(e);for(const s of e.sessions)(pl[s.date]??=[]).push({e,s})}
   let c=['må','ti','on','to','fr','lö','sö'].map(d=>`<span>${d}</span>`).join('')+'<i></i>'.repeat(pad);
   for(let i=1;i<=len;i++){const d=iso(new Date(y,m,i)),p=ex[d],q=pl[d];
-    c+=`<button class="day${p?' prov'+(p.some(e=>lv(e)===3)?' hard':''):''}${q?' plug':''}${d===today()?' now':''}" id="d-${d}" data-a="day" data-d="${d}" aria-pressed="${d===calD}" aria-label="${fLong(d)}${p?', '+p.map(ord).join(' och ').toLowerCase():''}${q?', plugg':''}">${i}</button>`}
-  const p=ex[calD]||[],q=(pl[calD]||[]).sort((a,b)=>(a.s.time||'').localeCompare(b.s.time||''));
-  return `<div id="ps"></div><div class="month"><div class="mh"><button id="m-prev" data-a="month" data-n="-1" aria-label="Förra månaden">${svg(I.back)}</button><h2>${fMonth(calM)}</h2><button id="m-next" data-a="month" data-n="1" aria-label="Nästa månad">${svg(I.fwd)}</button></div>
-   <div class="days">${c}</div><p class="key"><span><i style="background:var(--blue)"></i>Prov eller diagnos</span><span><i style="background:#c4202f"></i>Svår</span><span><i style="background:var(--sky);width:7px;height:7px;border-radius:50%"></i>Pluggpass</span></p></div>
-   <div class="sec"><h2>${fLong(calD).replace(/^./,x=>x.toUpperCase())}</h2><button class="btn" id="add3" data-a="exam" data-d="${calD}">Lägg till</button></div>
-   ${p.length?`<div class="grid" style="margin-bottom:12px">${p.map(card).join('')}</div>`:''}
-   ${q.length?`<ul class="list">${q.map(x=>sRow(x.e,x.s,1)).join('')}</ul>`:''}${p.length||q.length?'':'<p class="note">Inget inplanerat den här dagen.</p>'}`;
+    c+=`<button class="day${p?' prov':''}${d===t?' now':d<t?' förbi':''}" id="d-${d}" data-a="day" data-d="${d}" aria-pressed="${d===calD}" aria-label="${fLong(d)}${d===t?', idag':''}${p?', '+p.map(ord).join(' och ').toLowerCase():''}${q?`, ${q.length} pluggpass`:''}"><b>${i}</b>${p?`<small>${dia(p[0])&&p.length<2?'Diag.':'Prov'}</small>`:''}${q?`<i>${q.slice(0,3).map(x=>`<u${x.s.done?' class="ok"':''}></u>`).join('')}</i>`:''}</button>`}
+  const p=ex[calD]||[],q=(pl[calD]||[]).sort((a,b)=>(a.s.time||'').localeCompare(b.s.time||'')),up=a.filter(e=>e.date>=t),kvar=up.flatMap(e=>e.sessions).filter(s=>!s.done).length;
+  return `<div class="month"><div class="mh"><button id="m-prev" data-a="month" data-n="-1" aria-label="Förra månaden">${svg(I.back)}</button><h2>${fMonth(calM)}</h2><button id="m-next" data-a="month" data-n="1" aria-label="Nästa månad">${svg(I.fwd)}</button></div>
+   <div class="days">${c}</div><p class="key"><span><i class="kp"></i>Prov</span><span><i class="kd"></i>Pluggpass</span><span><i class="kd ok"></i>Klart pass</span></p></div>
+   ${a.length?`<a class="list go stor-go" href="#alla"><span class="tray">${svg(I.lista)}</span><span class="gt"><b>Alla prov och pluggpass</b><span>${up.length?`${up.length} prov kvar`:'Inga kommande prov'}${kvar?`, ${kvar} pass kvar`:''}</span></span>${svg(I.fwd)}</a>`:''}
+   <div id="dag"><div class="sec"><h2>${calD===t?'Idag, ':''}${calD===t?fLong(calD):fLong(calD).replace(/^./,x=>x.toUpperCase())}</h2><button class="btn" id="add3" data-a="exam" data-d="${calD}">Nytt prov</button></div>
+   ${p.length?`<div class="grid">${p.map(card).join('')}</div>`:''}
+   ${q.length?`<p class="lab">Pluggpass</p><ul class="list">${q.map(x=>sRow(x.e,x.s,1)).join('')}</ul>`:''}${p.length||q.length?'':'<p class="note">Inget inplanerat den här dagen.</p>'}</div>`;
+}
+// Alla prov, vart och ett med en utfällbar flik för sina pluggpass
+const öppna=new Set();
+const vProv=e=>{const ss=sess(e),k=ss.filter(s=>s.done).length,o=öppna.has(e.id),E=esc(e.id);
+  return `<article class="px"><a class="pxh${cls(e)}" href="#${E}">${mark(e,46)}<span class="tile"><b>${day(e.date).getDate()}</b><small>${fMon(e.date).replace('.','')}</small></span><span class="cb"><span class="d">${ord(e)} ${om(e.date)}</span><h2>${esc(e.subject)}</h2>${e.topic?`<p>${esc(e.topic)}</p>`:''}${e.time||e.place?`<p>${[e.time&&'kl. '+esc(e.time),esc(sal(e))].filter(Boolean).join(', ')}</p>`:''}</span></a>
+  ${ss.length?`<button class="fold" id="o-${E}" data-a="fold" data-e="${E}" aria-expanded="${o}" aria-controls="fb-${E}">${svg(I.bok,18)}<b>Pluggpass</b><span>${k===ss.length?'Alla klara':`${k} av ${ss.length} klara`}</span><i class="pil">${svg(I.ner,18)}</i></button><div class="fb${o?' on':''}" id="fb-${E}"${o?'':' inert'}><div><ul>${ss.map(s=>sRow(e,s)).join('')}</ul></div></div>`:''}</article>`};
+function vAlla(){
+  const a=all(),up=a.filter(e=>until(e.date)>=0),old=a.filter(e=>until(e.date)<0).reverse();
+  return `<a class="back" href="#kalender">${svg(I.back)}Kalender</a><h1 class="rub">Alla prov</h1>
+  ${up.length?`<div class="pg">${up.map(vProv).join('')}</div>`:'<div class="empty"><h2>Inga kommande prov</h2><p>När du lägger in ett prov syns det här, tillsammans med sina pluggpass.</p><button class="btn main" id="add4" data-a="exam">Lägg till prov</button></div>'}
+  ${old.length?`<details id="old2"${$('old2')?.open?' open':''}><summary>Tidigare prov (${old.length})</summary><div class="pg">${old.map(vProv).join('')}</div></details>`:''}`;
 }
 const safe=u=>/^https:\/\//i.test(u||'')?u:null;
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch{return ''}};
 function vExam(e){
   const ss=sess(e),n=until(e.date),tot=ss.reduce((a,s)=>a+(+s.min||0),0),E=`data-e="${esc(e.id)}"`;
-  return `<a class="back" href="#prov">${svg(I.back)}Mina prov</a>
+  return `<a class="back" href="#${från}">${svg(I.back)}${{alla:'Alla prov',kalender:'Kalender'}[från]||'Mina prov'}</a>
   <section class="hero${cls(e)}">${mark(e,72)}<span class="chip">${ord(e)} ${om(e.date)}</span><h1>${esc(e.subject)}</h1>${e.topic?`<p style="margin-top:6px">${esc(e.topic)}</p>`:''}
    <div class="facts"><div><span>Datum</span><b>${fLong(e.date)}</b></div>${e.time?`<div><span>Tid</span><b>${esc(e.time)}</b></div>`:''}${e.place?`<div><span>Sal</span><b>${esc(e.place)}</b></div>`:''}</div>
    <button class="btn" id="x-edit" data-a="exam" ${E}>Ändra</button></section>
@@ -416,18 +437,18 @@ function vExam(e){
   <div class="cols"><section><div class="sec"><h2>Pluggplan</h2>${ss.length?`<span style="color:var(--soft)">${ss.filter(s=>s.done).length} av ${ss.length}, ${mins(tot)}</span>`:''}</div>
    <div id="ps" class="st"></div>
    ${ss.length?`<ul class="list">${ss.map(s=>sRow(e,s)).join('')}</ul>`:`<div class="panel"><p>${n>0?'Välj hur många dagar innan du vill börja, så läggs passen in åt dig.':'Inga pluggpass inlagda.'}</p></div>`}
-   <div class="acts">${n>0?`<button class="btn${ss.length?'':' main'}" id="x-plan" data-a="plan" ${E}>Planera plugg</button>`:''}<button class="btn" id="x-pass" data-a="pass" ${E}>Ett pass</button><a class="btn" href="${esc(spotUrl())}" target="_blank" rel="noopener noreferrer" data-sp>${svg(I.not,18)}Spotify</a></div></section>
+   <div class="acts">${n>0?`<button class="btn${ss.length?'':' main'}" id="x-plan" data-a="plan" ${E}>Planera plugg</button>`:''}<button class="btn" id="x-pass" data-a="pass" ${E}>Ett pass</button><a class="btn" href="${SPOT}" target="_blank" rel="noopener noreferrer">${svg(I.not,18)}Spotify</a></div></section>
   <section><div class="sec"><h2>Länkar</h2></div>
    ${e.links.length?`<ul class="list">${e.links.map(l=>`<li class="row">${safe(l.url)?`<a class="t" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer"><b style="color:var(--sky)">${esc(l.name||host(l.url))}</b><span>${esc(host(l.url))}</span></a>`:`<div class="t"><b>${esc(l.name)}</b></div>`}<button class="edit" id="l-${esc(l.id)}" aria-label="Ändra länken ${esc(l.name||host(l.url))}" data-a="link" ${E} data-s="${esc(l.id)}">${svg(I.pen)}</button></li>`).join('')}</ul>`:'<div class="panel"><p>Spara länkar till arbetet, presentationer eller instuderingsfrågor.</p></div>'}
    <div class="acts"><button class="btn" id="x-link" data-a="link" ${E}>Lägg till länk</button></div>
    <div class="sec"><h2>Info</h2></div><div class="panel">${e.info?`<p class="info">${esc(e.info)}</p>`:'<p>Skriv vad som kommer, sidor att läsa och vad du får ha med.</p>'}<button class="btn" id="x-info" data-a="info" ${E}>${e.info?'Ändra info':'Skriv info'}</button></div></section></div>`;
 }
-let last='',seen=null;const wid={};
+let last='',seen=null,från='prov';const wid={};
 function render(){
   if(!loaded){if(dead)$('view').innerHTML='<div class="empty"><h2>Kan inte nå dina prov</h2><p>Kontrollera att du har nät. Öppna sedan appen igen.</p></div>';return}
-  const r=route(),e=get(r),f=document.activeElement?.id,cal=!e&&r==='kalender';
-  $('home').hidden=!!e;$('t-prov').toggleAttribute('aria-current',!cal);$('t-kal').toggleAttribute('aria-current',cal);
-  const h=e?vExam(e):cal?vCal():vHome();
+  const r=route(),e=get(r),f=document.activeElement?.id,alla=!e&&r==='alla',cal=alla||!e&&r==='kalender';if(!e)från=alla||cal?r:'prov';
+  $('home').hidden=!!e||alla;{const k=e?från!=='prov':cal;$('t-prov').toggleAttribute('aria-current',!k);$('t-kal').toggleAttribute('aria-current',k)}
+  const h=e?vExam(e):alla?vAlla():cal?vCal():vHome();
   if(h!==last){const V=$('view'),nav=seen!==location.hash;seen=location.hash;V.className='';V.style.setProperty('--t',-(performance.now()%12000)+'ms');V.innerHTML=last=h;$('ps')?.append(pal);if(nav){V.offsetWidth;V.className='enter'}
     for(const i of V.querySelectorAll('[data-b]')){const k=i.dataset.b,w=+i.dataset.w,o=nav?0:wid[k]??w;wid[k]=w;if(o!==w&&!still.matches)i.animate([{width:o+'%'},{width:w+'%'}],{duration:700,easing:'cubic-bezier(.2,.8,.2,1)'})}
     if(f&&document.activeElement?.id!==f&&!$('sheet').open)$(f)?.focus({preventScroll:true})}
@@ -440,7 +461,9 @@ function burst(id){ // mjuk ring och några bubblor när ett pass bockas av
   bit('border:1px solid #93b5ff',[{transform:'scale(3)',opacity:.7},{transform:'scale(9)',opacity:0}],1100,0);
   for(let i=0;i<6;i++)bit(`background:${['#93b5ff','#5f8bff'][i%2]}`,[{transform:'scale(.6)',opacity:.9},{transform:`translate(${(i-2.5)*13}px,${-40-i%3*18}px) scale(.3)`,opacity:0}],1400+i*90,i*50);
 }
-addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+// Tillbaka till en lista landar där man var
+const gå={};let nyss=route();
+addEventListener('hashchange',()=>{const v=nyss,n=route(),bak=!!get(v)||v==='alla'&&n==='kalender';gå[v]=scrollY;nyss=n;render();scrollTo(0,bak?gå[n]||0:0)});
 setInterval(()=>{if(today()!==shownDay){if(calD===shownDay)calD=today();shownDay=today();render()}},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
 
@@ -450,17 +473,12 @@ const inp=(id,l,v,at='',hint='')=>`<label for="f-${id}">${l}${hint?` <small>${hi
 const frame=(t,body,ok,del)=>`<form novalidate><div class="fh"><h2 id="sh-t">${t}</h2><button type="button" class="btn" data-a="close">Avbryt</button></div>${body}<p class="err" id="f-err" role="alert"></p><div class="foot">${del?'<button type="button" class="btn del" data-a="del">Ta bort</button>':''}<button class="btn main" id="f-ok">${ok}</button></div></form>`;
 const forms={
   account(){return `<form novalidate><div class="fh"><h2 id="sh-t">Notiser och konto</h2><button class="btn" id="f-ok">Klar</button></div>
-    <p style="color:var(--soft)">Du får en notis när ett pluggpass börjar och kl. 18 dagen före ett prov. Den kan komma några minuter sent.</p>
+    <p style="color:var(--soft)">Du får en notis:</p><ul class="minne"><li><b>Före varje pluggpass</b><span>1 timme innan</span></li><li><b>Dagen före provet</b><span>på morgonen, kl. 07</span></li><li><b>När Piko är ledsen</b><span>efter 4 dagar utan plugg</span></li></ul><p style="color:var(--soft)">En notis kan komma ungefär en halvtimme sent.</p>
     <button type="button" class="btn main" data-a="notis">Slå på notiser</button><p class="pre" id="f-pre" role="status">${window.Notification?.permission==='granted'?'Notiser är tillåtna på den här enheten.':'Notiser är inte påslagna än.'}</p>
     <button type="button" class="btn" data-a="logout">Logga ut</button><p class="err" id="f-err"></p></form>`},
-  pal(){const g=gjort(),{n,min}=summa(g);return `<form novalidate><div class="fh"><h2 id="sh-t">Piko</h2><button class="btn" id="f-ok">Stäng</button></div><div class="stor" style="--t:${-(performance.now()%12000)}ms">${ansikte}<p><span>Andas in</span><span>Andas ut</span></p></div>
+  pal(){const g=gjort(),{n,min}=summa(g);return `<form novalidate><div class="fh"><h2 id="sh-t">Piko</h2><button class="btn" id="f-ok">Stäng</button></div><div class="stor${ledsen(g)?' sad':''}" style="--t:${-(performance.now()%12000)}ms">${ansikte}<p><span>Andas in</span><span>Andas ut</span></p></div>
     <div class="siff"><div><b>${n}</b><span>pass klara</span></div><div><b>${mins(min)}</b><span>pluggtid</span></div></div>
     ${g.length?`<fieldset><legend>Det här minns jag</legend><ul class="minne">${g.slice(0,5).map(x=>`<li><b>${esc(x.s.what||x.e.subject)}</b><span>${near(x.d)}, ${mins(x.s.min)}</span></li>`).join('')}</ul></fieldset>`:'<p style="color:var(--soft)">När du bockar av ett pluggpass blir jag glad och minns det här.</p>'}<p class="err" id="f-err"></p></form>`},
-  music(){return frame('Musik till plugget',inp('url','Din spellista på Spotify',cfg().playlist,'type="url" inputmode="url" placeholder="Klistra in länken" autocapitalize="off" autocomplete="off"')+'<p style="color:var(--soft)">I Spotify: öppna spellistan, tryck på de tre prickarna, Dela och Kopiera länk. Lämna fältet tomt för att använda förslaget.</p>','Spara')},
-  sound(){const b=(v,t)=>`<button type="button" class="btn" id="s-${v}" data-a="bg" data-n="${v}" aria-pressed="${S.bg===v}">${t}</button>`;
-    return `<form novalidate><div class="fh"><h2 id="sh-t">Ljud</h2><button class="btn" id="f-ok">Klar</button></div><fieldset><legend>Bakgrund</legend><div class="pick">${b('toner','Lugna toner')}${b('regn','Regn')}${b('vagor','Vågor')}${b('av','Av')}</div></fieldset>
-    <fieldset><legend>Ljud när du trycker</legend><div class="pick"><button type="button" class="btn" id="s-t1" data-a="tapp" data-n="1" aria-pressed="${S.tap}">På</button><button type="button" class="btn" id="s-t0" data-a="tapp" data-n="0" aria-pressed="${!S.tap}">Av</button></div></fieldset>
-    <label for="s-vol">Volym<input id="s-vol" type="range" min="5" max="100" value="${S.vol}"></label><p class="err" id="f-err"></p></form>`},
   exam(e,s,o){const k=dia(e)?'diagnos':'prov',kb=(v,t)=>`<button type="button" class="btn" id="f-k-${v}" data-a="kind" data-n="${v}" aria-pressed="${k===v}">${t}</button>`;return frame(e?'Ändra':'Lägg till',`<input type="hidden" id="f-kind" name="kind" value="${k}"><div class="pick" role="group" aria-label="Prov eller diagnos">${kb('prov','Prov')}${kb('diagnos','Diagnos')}</div>`+inp('subject','Ämne',e?.subject,'placeholder="Till exempel Naturkunskap" maxlength="80" autocomplete="off"')+inp('topic','Vad det handlar om',e?.topic,'maxlength="160" autocomplete="off"')
     +`<div class="two">${inp('date','Datum',e?.date||o.d||'','type="date"')}${inp('time','Tid',e?.time,'type="time"')}</div>`+inp('place','Sal',e?.place,'maxlength="60" autocomplete="off"')+`<fieldset><legend>Hur svårt känns det?</legend><input type="hidden" id="f-level" name="level" value="${esc(e?.level)}">${rate(e?.level,n=>`id="f-r${n}" data-a="lvl" data-n="${n}"`)}</fieldset>`,e?'Spara':'Lägg till',!!e)},
   pass(e,s){const n=until(e.date);return frame(s?'Ändra pluggpass':'Nytt pluggpass',`<div class="two">${inp('date','Dag',s?.date||today(),'type="date"')}${inp('time','Tid',s?.time,'type="time"')}</div>`+inp('min','Hur länge, i minuter',s?.min||45,'type="number" inputmode="numeric" min="5" max="600"')+inp('what','Vad du ska plugga',s?.what,'maxlength="160" autocomplete="off"'),s?'Spara':'Lägg till pass',!!s)},
@@ -495,9 +513,9 @@ function open(kind,o={},vals){
 const lvlSync=()=>{const i=$('f-level');if(i)for(const n of [1,2,3])$('f-r'+n).setAttribute('aria-pressed',i.value===String(n));const k=$('f-kind');if(k)for(const v of ['prov','diagnos'])$('f-k-'+v).setAttribute('aria-pressed',k.value===v)};
 const close=()=>{const D=$('sheet');if(!D.open||D.classList.contains('bye'))return;D.classList.add('bye');byeT=setTimeout(()=>D.close(),230)};
 $('sheet').addEventListener('close',()=>{sheet=null;$('sheet').classList.remove('bye');document.body.append($('toast'));$('sheet').innerHTML='';render()});
-$('sheet').addEventListener('input',ev=>{$('f-err').textContent='';preview();if(ev.target.id==='s-vol')sndSet({vol:+ev.target.value})});
+$('sheet').addEventListener('input',ev=>{$('f-err').textContent='';preview()});
 $('sheet').addEventListener('submit',ev=>{
-  ev.preventDefault();if(!sheet||$('sheet').classList.contains('bye'))return;if(sheet.kind==='sound'||sheet.kind==='pal'||sheet.kind==='account')return close();const v=val(),k=sheet.kind,bad=(t,f)=>{$('f-err').textContent=t;$('f-'+f)?.focus()};
+  ev.preventDefault();if(!sheet||$('sheet').classList.contains('bye'))return;if(sheet.kind==='pal'||sheet.kind==='account')return close();const v=val(),k=sheet.kind,bad=(t,f)=>{$('f-err').textContent=t;$('f-'+f)?.focus()};
   const e=sheet.e?get(sheet.e):null;if(sheet.e&&!e){close();return}
   const put=(key,item)=>save(e.id,{...e,[key]:sheet.s?e[key].map(x=>x.id===sheet.s?{...x,...item}:x):[...e[key],item]});
   let ok;
@@ -512,9 +530,6 @@ $('sheet').addEventListener('submit',ev=>{
     let u=v.url.replace(/^http:\/\//i,'https://');if(u&&!/^[a-z][a-z\d+.-]*:/i.test(u))u='https://'+u;
     if(!safe(u)||!host(u).includes('.'))return bad('Klistra in en webblänk, till exempel docs.google.com/…','url');
     ok=put('links',sheet.s?{url:u,name:v.name}:{id:uid('l'),url:u,name:v.name});
-  }else if(k==='music'){
-    const u=v.url.replace(/^http:\/\//i,'https://');if(u&&!(safe(u)&&spotOk(u)))return bad('Det ser inte ut som en Spotify-länk. Den börjar med https://open.spotify.com','url');
-    ok=save('settings',{...cfg(),playlist:u});
   }else if(k==='info')ok=save(e.id,{...e,info:v.info});
   else if(k==='plan'){
     if(!okMin(v.min))return bad('Skriv minuter mellan 5 och 600.','min');const {err,out}=planDates(e,v);if(err)return bad(err,'days');
@@ -529,20 +544,21 @@ function toast(t,undo){clearTimeout(tT);const T=$('toast');T.textContent='';cons
   if($('sheet').open)$('sheet').append(T);else document.body.append(T);T.hidden=false;tT=setTimeout(()=>T.hidden=true,7000)}
 
 document.addEventListener('click',ev=>{
-  const b=ev.target.closest('[data-a]');if(!b){if(ev.target.closest('a,summary'))play('open');if(ev.target.closest('[data-sp]')){spot=true;bgSync()}return}const {a,e:eid,s:sid,d,n}=b.dataset;
-  if(a==='del')play('del');else if(forms[a])play('open');else if(!/tick|rate|lvl|bg|tapp|poke|notis|logout/.test(a))play('tap');
-  if(a==='sound'||a==='account')return open(a);
+  const b=ev.target.closest('[data-a]');if(!b){if(ev.target.closest('a:not([target]),summary'))play('open');return}const {a,e:eid,s:sid,d,n}=b.dataset;
+  if(a==='del')play('del');else if(forms[a])play('open');else if(!/tick|rate|lvl|sound|poke|notis|logout|fold/.test(a))play('tap');
+  if(a==='sound')return sndSet(!S.tap);
+  if(a==='account')return open(a);
   if(a==='notis')return void notiserPå();
   if(a==='logout')return void loggaUt();
   if(forms[a])return live?open(a,{e:eid,s:sid,d}):toast('Dina prov har inte hämtats än. Försök igen om en stund.');
   if(a==='poke')klapp();
   if(a==='kind'){$('f-kind').value=n;lvlSync()}
   if(a==='close')close();
-  if(a==='tick'){const e=get(eid);if(e&&save(eid,{...e,sessions:e.sessions.map(s=>{if(s.id!==sid)return s;const {doneAt,...r}=s;return s.done?{...r,done:false}:{...r,done:true,doneAt:today()}})})){const on=get(eid).sessions.find(s=>s.id===sid)?.done;play(on?'glad':'off');if(on){const n=summa(gjort()).n;burst('k-'+sid);glad(n-1,n)}else{hold=0;palSync()}}}
+  if(a==='tick'){const e=get(eid);if(e&&save(eid,{...e,sessions:e.sessions.map(s=>{if(s.id!==sid)return s;const {doneAt,...r}=s;return s.done?{...r,done:false}:{...r,done:true,doneAt:today()}})})){const on=get(eid).sessions.find(s=>s.id===sid)?.done;if(!on)play('off');if(on){const n=summa(gjort()).n;burst('k-'+sid);glad(n-1,n)}else{hold=0;palSync()}}}
   if(a==='rate'){const e=get(eid),l=String(e?.level)===n?'':n;if(e&&save(eid,{...e,level:l}))play(l?'l'+l:'off')}
   if(a==='lvl'){const i=$('f-level');i.value=i.value===n?'':n;lvlSync();play(i.value?'l'+n:'off')}
-  if(a==='bg'||a==='tapp'){sndSet(a==='bg'?{bg:n}:{tap:n==='1'});for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);if(a==='tapp')play('tap')}
-  if(a==='day'){calD=d;render()}
+  if(a==='day'){calD=d;render();if(!still.matches)$('dag')?.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'})}
+  if(a==='fold'){const o=!öppna.has(eid),f=$('fb-'+eid);öppna[o?'add':'delete'](eid);b.setAttribute('aria-expanded',o);f.classList.toggle('on',o);f.inert=!o;last=vAlla();play(o?'open':'ner')}
   if(a==='month'){const x=day(calM);x.setMonth(x.getMonth()+ +n);calM=iso(x);calD=calM.slice(0,7)===today().slice(0,7)?today():calM;render();if(!still.matches)$('view').querySelector('.days').animate([{opacity:0,transform:`translateX(${n*28}px)`},{opacity:1,transform:'none'}],{duration:480,easing:'cubic-bezier(.2,.8,.2,1)'})}
   if(a==='step'){const i=$('f-days');i.value=Math.max(1,Math.min(90,(+i.value||0)+ +n));preview()}
   if(a==='del'){
@@ -623,40 +639,58 @@ sndIcon();
 // ---- Start: X:et fylls, blir bokstaven i X-track och glider upp till sidhuvudet ----
 const intro=$('intro');
 const lugn='cubic-bezier(.6,0,.12,1)',fram=(el,k,ms,delay=0,easing=lugn)=>el.animate(k,{duration:ms,delay,easing,fill:'both'});
-function vätska(done){
-  const c=$('ix'),x=c.getContext('2d'),px=c.width=c.height=138*Math.min(3,Math.max(2,devicePixelRatio||1)),P=new Path2D($('xp').getAttribute('d')),V=138.65,O=30.67,k=px/V,T=1250;let t0;
+function vätska(klar,done){
+  const c=$('ix'),x=c.getContext('2d'),px=c.width=c.height=138*Math.min(3,Math.max(2,devicePixelRatio||1)),P=new Path2D($('xp').getAttribute('d')),V=138.65,O=30.67,k=px/V,T=1300,G=750;let t0,full=false;
   const g=x.createLinearGradient(0,31,0,169);g.addColorStop(0,'#8db0ff');g.addColorStop(.5,'#4478f8');g.addColorStop(1,'#2553e0');
   const bub=[[70,.1,3],[128,.3,2.2],[96,.45,2.6],[62,.6,2],[140,.7,2.4]];
+  // Glaskant: ljus uppe till vänster, skugga nere till höger
+  const kant=a=>{if(a<=0)return;for(const [dx,dy,col,w,o] of [[2.5,3,'#eaf2ff',3.2,.5],[1.2,1.5,'#fff',1.4,.7],[-3,-4,'#0b2690',6,.32]]){x.save();x.clip(P);x.globalAlpha=a*o;x.translate(dx,dy);x.strokeStyle=col;x.lineWidth=w;x.stroke(P);x.restore()}};
   const rita=now=>{
-    if(!intro.isConnected)return;t0??=now;const t=(now-t0)/1000,p=Math.min(1,(now-t0)/T),e=p<.5?4*p**3:1-(-2*p+2)**3/2,lugnar=(1-e)**.7,A=7*lugnar*Math.min(1,p*6),tilt=Math.sin(t*5.5)*9*lugnar,y=176-e*160;
+    if(!intro.isConnected)return;t0??=now;const ms=now-t0,t=ms/1000,p=Math.min(1,ms/T),e=p<.5?4*p**3:1-(-2*p+2)**3/2,lugnar=(1-e)**.7,A=7*lugnar*Math.min(1,p*6),tilt=Math.sin(t*5.5)*9*lugnar,y=176-e*160;
     const yta=(X,f,s)=>y+f+A*Math.sin(X*.05+t*s)+A*.4*Math.sin(X*.11-t*s*.7)+tilt*(X-100)/70;
     const våg=(f,s)=>{x.beginPath();x.moveTo(20,yta(20,f,s));for(let X=24;X<=180;X+=4)x.lineTo(X,yta(X,f,s))};
     x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,px,px);x.setTransform(k,0,0,k,-O*k,-O*k);
-    x.globalAlpha=Math.min(1,t*3);x.fillStyle='#1a2747';x.fill(P);x.globalAlpha=1;
-    if(p===1){x.fillStyle=g;x.fill(P);return done()}
-    x.save();x.clip(P);
-    våg(-6,4.2);x.lineTo(180,190);x.lineTo(20,190);x.globalAlpha=.4;x.fillStyle='#a9c4ff';x.fill();
-    x.globalAlpha=1;våg(0,5.2);x.lineTo(180,190);x.lineTo(20,190);x.fillStyle=g;x.fill();
-    våg(0,5.2);x.globalAlpha=.6*lugnar;x.strokeStyle='#fff';x.lineWidth=1.5;x.stroke();
-    x.fillStyle='#fff';for(const [bx,b0,br] of bub){const q=(t*.75+b0)%1,by=178-q*120;if(by>y+10){x.globalAlpha=.3*(1-q);x.beginPath();x.arc(bx+Math.sin(t*4+b0*9)*3,by,br,0,7);x.fill()}}
-    x.restore();requestAnimationFrame(rita)};
+    if(p<1){
+      x.globalAlpha=Math.min(1,t*3);x.fillStyle='#16224a';x.fill(P);x.globalAlpha=1;
+      x.save();x.clip(P);
+      våg(-6,4.2);x.lineTo(180,190);x.lineTo(20,190);x.globalAlpha=.4;x.fillStyle='#a9c4ff';x.fill();
+      x.globalAlpha=1;våg(0,5.2);x.lineTo(180,190);x.lineTo(20,190);x.fillStyle=g;x.fill();
+      våg(0,5.2);x.globalAlpha=.7*lugnar;x.strokeStyle='#fff';x.lineWidth=1.6;x.stroke();
+      x.fillStyle='#fff';for(const [bx,b0,br] of bub){const q=(t*.75+b0)%1,by=178-q*120;if(by>y+10){x.globalAlpha=.3*(1-q);x.beginPath();x.arc(bx+Math.sin(t*4+b0*9)*3,by,br,0,7);x.fill()}}
+      x.restore();kant(Math.min(1,t*3));
+    }else{
+      if(!full){full=true;klar()}
+      x.fillStyle=g;x.fill(P);const q=Math.min(1,(ms-T)/G),X=-40+q*280; // ett ljusstråk glider över glaset
+      x.save();x.clip(P);const l=x.createLinearGradient(X-34,0,X+34,34);l.addColorStop(0,'#fff0');l.addColorStop(.5,'#ffffffb8');l.addColorStop(1,'#fff0');x.fillStyle=l;x.fillRect(20,20,160,160);x.restore();
+      kant(1-Math.max(0,q-.6)/.4);if(q===1)return done();
+    }
+    requestAnimationFrame(rita)};
   requestAnimationFrame(rita);
 }
 function introStart(){
-  const c=$('ix'),ord_=$('itw'),mitt=q=>[q.x+q.width/2,q.y+q.height/2];
+  const c=$('iw'),ord_=$('itw'),mitt=q=>[q.x+q.width/2,q.y+q.height/2],mjuk='cubic-bezier(.2,.8,.2,1)';
   const C=c.getBoundingClientRect(),[cx,cy]=mitt(C),till=q=>{const [a,b]=mitt(q);return `translate(${a-cx}px,${b-cy}px) scale(${q.width/C.width})`};
-  vätska(()=>{
+  $('ik').innerHTML=ansikte;$('ik').className='awake';const kik=$('ik').firstElementChild;kik.querySelector('.pl>g').classList.add('on');
+  fram($('ix'),[{transform:'scale(.82)'},{transform:'none'}],1000,0,mjuk);
+  fram($('ig'),[{opacity:0,transform:'scale(.5)'},{opacity:1,transform:'none'}],1500,150,'ease-in-out');
+  vätska(()=>{ // fullt: en mjuk puls, och Piko tittar upp bakom X:et
+    fram($('ix'),[{transform:'none'},{transform:'scale(1.05)',offset:.4},{transform:'none'}],700,0,'ease-in-out');
+    fram($('ir'),[{opacity:.7,transform:'scale(.8)'},{opacity:0,transform:'scale(2.3)'}],1000,0,'cubic-bezier(.1,.6,.3,1)');
+    fram(kik,[{transform:'translateY(120%)'},{transform:'none'}],620,60,'cubic-bezier(.25,1.35,.4,1)');
+  },()=>setTimeout(()=>{
     const B=till($('ib').getBoundingClientRect());
-    fram(c,[{transform:'none'},{transform:B}],850);
-    fram($('it'),[{transform:'translateX(-102%)',opacity:0},{opacity:1,offset:.45},{transform:'none',opacity:1}],720,300,'cubic-bezier(.2,.75,.2,1)');
-    fram($('ip'),[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],700,380,'cubic-bezier(.2,.8,.2,1)');
+    fram(kik,[{transform:'none'},{transform:'translateY(120%)'}],260,0,'ease-in');
+    fram(c,[{transform:'none'},{transform:B}],800,140);
+    fram($('ig'),[{opacity:1,transform:'none'},{opacity:.55,transform:'scale(1.25,.6)'}],900,140,'ease-in-out');
+    fram($('it'),[{transform:'translateX(-102%)',opacity:0},{opacity:1,offset:.45},{transform:'none',opacity:1}],720,420,'cubic-bezier(.2,.75,.2,1)');
+    fram($('ip'),[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],700,520,mjuk);
     setTimeout(()=>{
       const L=$('logo').getBoundingClientRect(),t=$('lt').getBoundingClientRect(),w=ord_.getBoundingClientRect();if(!L.width)return introUt();
-      fram($('ip'),[{opacity:1},{opacity:0}],260,0,'ease-out');setTimeout(in_,430);fram($('ibg'),[{opacity:1},{opacity:0}],620,430,'ease-in-out').onfinish=()=>intro.remove();
+      fram($('ip'),[{opacity:1},{opacity:0}],260,0,'ease-out');fram($('ig'),[{opacity:.55},{opacity:0}],400);setTimeout(in_,430);fram($('ibg'),[{opacity:1},{opacity:0}],620,430,'ease-in-out').onfinish=()=>intro.remove();
       fram(ord_,[{transform:'none'},{transform:`translate(${t.x-w.x}px,${t.y-w.y}px) scale(${t.height/w.height})`}],850);
       fram(c,[{transform:B},{transform:till(L)}],850);
-    },1300);
-  });
+    },1650);
+  },350));
 }
 const in_=()=>{const V=$('view');V.className='';V.offsetWidth;V.className='enter';fram($('nav'),[{transform:'translateY(90px)',opacity:0},{transform:'none',opacity:1}],800,150,'cubic-bezier(.2,.8,.2,1)').onfinish=e=>e.target.cancel()};
 const introUt=()=>{if(intro.dataset.x)return;intro.dataset.x=1;in_();intro.animate([{opacity:1},{opacity:0}],{duration:320,easing:'ease-out',fill:'forwards'}).onfinish=()=>intro.remove()};
