@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="X-track">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-180.png?v=2">
+<link rel="apple-touch-icon" href="icon-180.png?v=3">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <style>
 /* Svart grund, blå fält. Nästa prov är alltid den stora blå boxen. */
@@ -31,9 +31,9 @@ a.btn{color:inherit;text-decoration:none}.btn.main{background:var(--blue);color:
 <style>
 #intro{position:fixed;inset:0;z-index:20;animation:out .4s 6s forwards}
 #ibg{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,#13265c 0,#0a1024 34%,var(--bg) 68%)}
-#ic{position:absolute;inset:0 0 8%;display:grid;place-items:center}#ic>*{grid-area:1/1}
+#ic{position:absolute;inset:0 0 8%;display:grid;grid-template-columns:100%;place-items:center}#ic>*{grid-area:1/1}#ih{width:138px;height:138px;z-index:1}
 #iw{position:relative;width:138px;height:138px;will-change:transform;z-index:1}#ix{position:absolute;inset:0;width:138px;height:138px}
-#ig{width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,#3d74ff73,#2459ec2b 52%,#2459ec00);opacity:0}#ir{width:150px;height:150px;border-radius:50%;border:1.5px solid #a9c6ff;opacity:0}
+#ig{width:420px;height:420px;margin:0 -60px;border-radius:50%;background:radial-gradient(closest-side,#3d74ff73,#2459ec2b 52%,#2459ec00);opacity:0}#ir{width:150px;height:150px;border-radius:50%;border:1.5px solid #a9c6ff;opacity:0}
 #ik{position:absolute;left:50%;top:-62px;width:112px;margin-left:-56px;height:150px;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 56%,50% 88%,0 56%)}#ik .vän{transform:translateY(120%);transition:none}
 #il{display:flex;align-items:baseline;font-size:54px;font-weight:700;line-height:1;letter-spacing:-.03em}
 #ib{width:.7em;height:.7em}#itw{overflow:hidden;transform-origin:0 0;padding-left:.05em}#it{display:block;opacity:0}
@@ -43,7 +43,7 @@ a.btn{color:inherit;text-decoration:none}.btn.main{background:var(--blue);color:
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
 @media(prefers-reduced-motion:reduce){#intro{display:none}#intro~main #wm{opacity:1}}
 </style>
-<div id="intro" aria-hidden="true"><div id="ibg"></div><div id="ic"><i id="ig"></i><i id="ir"></i><div id="iw"><div id="ik"></div><canvas id="ix"></canvas></div><div id="il"><span id="ib"></span><span id="itw"><span id="it">-track</span></span></div><p id="ip">Din lugna provkompis</p></div></div>
+<div id="intro" aria-hidden="true"><div id="ibg"></div><div id="ic"><i id="ig"></i><i id="ir"></i><div id="ih"><div id="iw"><div id="ik"></div><canvas id="ix"></canvas></div></div><div id="il"><span id="ib"></span><span id="itw"><span id="it">-track</span></span></div><p id="ip">Din lugna provkompis</p></div></div>
 <style>
 #login{position:fixed;inset:0;z-index:10;background:var(--bg);overflow:auto;padding:calc(40px + env(safe-area-inset-top)) 20px 40px}
 #login[hidden]{display:none}#login form{max-width:380px;margin:0 auto;padding:0}#login form::before{display:none}#login p{color:var(--soft)}#login .err{color:#ff9d94}
@@ -180,7 +180,7 @@ form .rate button{background:#06080c}.rate button:active{transform:scale(.95)}
 .stor-go{margin-top:12px;background:linear-gradient(110deg,#1a2c62,#121824 78%)}.stor-go .tray{background:var(--blue);color:#fff}
 /* Alla prov */
 .rub{margin:2px 0 18px}.pg{display:grid;gap:14px}@media(min-width:760px){.pg{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
-.px{position:relative;background:var(--face);border-radius:24px;overflow:hidden}.px::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff14;pointer-events:none}div.t>b::first-letter{text-transform:uppercase}.pxh{display:flex;gap:14px;padding:18px 16px;color:inherit;text-decoration:none;--lx:40px}.pxh.l1,.pxh.l2,.pxh.l3{padding-right:76px;--lx:40px}
+.px{position:relative;background:var(--face);border-radius:24px;overflow:hidden}.px::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff14;pointer-events:none}.dt>b::first-letter{text-transform:uppercase}.pxh{display:flex;gap:14px;padding:18px 16px;color:inherit;text-decoration:none;--lx:40px}.pxh.l1,.pxh.l2,.pxh.l3{padding-right:76px;--lx:40px}
 .pxh .tile{width:58px;height:64px;background:linear-gradient(170deg,#4478f8,var(--blue))}.pxh .tile b{font-size:25px}.pxh .tile small{color:#fff}
 .pxh .cb>*{display:block;padding:0!important}.pxh .d{color:var(--sky);font-weight:600;font-size:14px}.pxh h2{font-size:22px;line-height:1.2;letter-spacing:-.015em}.pxh p{color:var(--soft);font-size:15px}
 .pxh.l3{background:#11151d}.pxh.l2{background:radial-gradient(circle at calc(100% - 40px) 40px,#5a4212 0,#5a421200 130px)}.pxh.l1{background:radial-gradient(circle at calc(100% - 40px) 40px,#1c3164 0,#1c316400 130px)}
@@ -214,11 +214,34 @@ input[type=range]{-webkit-appearance:auto;appearance:auto;accent-color:var(--blu
 .pre{background:#1b2d63;border-radius:14px;padding:14px;font-weight:500}
 .err{color:#ff9d94;font-weight:500}.err:empty{display:none}
 .foot{display:flex;gap:10px}.foot .main{flex:1;min-height:50px}.foot .del{color:#ff9d94}
-#toast{position:fixed;left:16px;right:16px;bottom:96px;margin:auto;max-width:460px;background:var(--ink);color:#0a0d14;border-radius:14px;padding:6px 8px 6px 16px;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:500;z-index:5}
+#toast{z-index:11!important;position:fixed;left:16px;right:16px;bottom:96px;margin:auto;max-width:460px;background:var(--ink);color:#0a0d14;border-radius:14px;padding:6px 8px 6px 16px;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:500;z-index:5}
 #sheet #toast{bottom:16px}#toast[hidden]{display:none}#toast button{min-height:44px;padding:0 12px;font-weight:700;color:#1d49c9}
 </style>
 <dialog id="sheet" aria-labelledby="sh-t"></dialog>
 <div id="toast" role="status" hidden></div>
+<style>
+.flyt{min-height:44px;padding:0 14px;font-size:15px;color:var(--sky);background:#2459ec33;margin-right:-4px}.spela{color:var(--sky);opacity:.75}.row button.t{align-items:flex-start;font:inherit;text-align:start}
+.visa{color:var(--sky);font-weight:600;text-decoration:none;min-height:44px;display:grid;place-items:center}
+#mini{position:fixed;left:0;right:0;bottom:calc(92px + env(safe-area-inset-bottom));margin:auto;width:fit-content;max-width:calc(100% - 48px);min-height:44px;padding:0 18px 0 14px;border-radius:99px;display:flex;align-items:center;gap:10px;background:#1b3a94;box-shadow:inset 0 0 0 1px #ffffff26,0 10px 26px #000000a6;z-index:4;font-weight:600}
+#mini[hidden]{display:none}#mini i{width:10px;height:10px;border-radius:50%;background:#a9c6ff;animation:calm 3s ease-in-out infinite}#mi-n{color:#cfddff;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.med-tim #toast{bottom:150px}.med-tim .wrap{padding-bottom:calc(184px + env(safe-area-inset-bottom))}
+#tim{position:fixed;inset:0;z-index:8;outline:0;overflow:hidden;background:radial-gradient(circle at 50% 42%,#14296a 0,#0a1126 46%,var(--bg) 78%);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 20px calc(26px + env(safe-area-inset-bottom));text-align:center;user-select:none;-webkit-user-select:none}
+#tim[hidden]{display:none}#t-min{align-self:flex-start;width:48px;height:48px;display:grid;place-items:center;border-radius:16px;color:var(--soft)}
+.tk{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%}#t-n{font-size:24px;font-weight:700;letter-spacing:-.015em;line-height:1.2}#t-w{color:var(--soft)}
+#orb{position:relative;z-index:2;width:min(270px,66vw,33vh);aspect-ratio:1;margin:84px 0 22px}#o-in{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 30%,#1b2c63,#0b1331 75%);box-shadow:0 26px 60px #1d49c952}
+#o-c{position:absolute;inset:0;width:100%;height:100%}#o-p{position:absolute;left:50%;top:0;width:36%;transform-origin:50% 80%;z-index:0}#o-p .vän{display:block;transition:none}#o-p .zz{display:none}#o-in{z-index:-1}#orb{isolation:isolate}#o-c{z-index:1}
+.våg{position:absolute;inset:0;border-radius:50%;border:2px solid #a9c6ff;pointer-events:none}.kb .våg{border-radius:12px}
+#t-d{font-size:68px;font-weight:700;line-height:1.05;letter-spacing:-.035em;display:flex;justify-content:center;min-height:72px}#t-d span{display:inline-block}.kl{font-size:44px;letter-spacing:-.03em;align-self:center}#t-s{color:var(--soft);min-height:24px}
+.tb{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:340px}.tb .btn{min-height:52px;border-radius:16px;background:#ffffff14}#t-min,.tb,#t-n,#t-w{transition:opacity .4s}.fin #t-n,.fin #t-w{opacity:0}.fin.slut #t-n,.fin.slut #t-w{opacity:1}.fin #t-min,.fin .tb{opacity:0;pointer-events:none}
+#t-k{position:absolute;left:20px;right:20px;top:58%;max-width:380px;margin:auto;background:#161d2e;box-shadow:inset 0 0 0 1px #ffffff1a,0 22px 50px #00000080;border-radius:24px;padding:18px;text-align:start}#t-k[hidden]{display:none}#t-k small{color:var(--soft);font-size:15px}
+.kr{display:flex;align-items:center;gap:14px}.kr b,.kr small{display:block}.kr b{font-size:19px;line-height:1.3}.kr b span{background:linear-gradient(#a3adc0,#a3adc0) no-repeat 0 56%/0 2px;transition:background-size .6s .28s cubic-bezier(.4,0,.2,1),color .6s .28s}.ok .kr b span{background-size:100% 2px;color:var(--soft)}
+.kb{position:relative;flex:none;width:42px;height:42px;border-radius:13px;border:2.5px solid #5a6780;display:grid;place-items:center}.ok .kb{background:linear-gradient(170deg,#5c8dfb,var(--blue));border-color:transparent;background-origin:border-box}.kb path{stroke-dasharray:1;stroke-dashoffset:1;opacity:0}.ok .kb path{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset .42s .12s cubic-bezier(.3,0,.2,1)}
+#t-k .bar{margin:16px 0 8px}#t-k .bar i{transition:width .9s cubic-bezier(.2,.8,.2,1)}
+@media(max-height:640px){#orb{margin:56px 0 12px}#t-d{font-size:54px;min-height:58px}}
+</style>
+<button id="mini" data-a="topen" hidden aria-label="Öppna timern"><i></i><span id="mi-t"></span><span id="mi-n"></span></button>
+<section id="tim" role="dialog" aria-modal="true" aria-labelledby="t-n" tabindex="-1" hidden><button id="t-min" data-a="tmin" aria-label="Göm timern"><svg width="26" height="26" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+<div class="tk"><h2 id="t-n"></h2><p id="t-w" role="status"></p><div id="orb"><div id="o-in"></div><div id="o-p"></div><canvas id="o-c"></canvas></div><div id="t-d" role="timer"></div><p id="t-s"></p></div>
+<div class="tb"><button class="btn" id="t-p" data-a="tpaus">Pausa</button><button class="btn" data-a="stopp">Avsluta</button></div><div id="t-k" hidden></div></section>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -239,7 +262,7 @@ const dia=e=>e?.kind?e.kind==='diagnos':/diagnos/i.test((e?.subject||'')+' '+(e?
 const ord=e=>dia(e)?'Diagnos':'Prov',best=e=>dia(e)?'Diagnosen':'Provet';
 const mins=m=>{m=+m||0;const h=Math.floor(m/60),r=m%60;return [h&&h+' h',(r||!h)&&r+' min'].filter(Boolean).join(' ')};
 const svg=(d,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
-const I={ut:'M7 5h8v8M15 5L5 15',ner:'M5 8l5 5 5-5',bok:'M10 5.5C8.5 4 6 3.5 3 3.5v11.500c3 0 5.500.5 7 2 1.500-1.500 4-2 7-2V3.500c-3 0-5.500.5-7 2zM10 5.500V17',lista:'M7.500 5H17M7.500 10H17M7.500 15H17M3.500 5h.01M3.500 10h.01M3.500 15h.01',check:'M4 10.5l4 4 8-9',back:'M12 4l-6 6 6 6',fwd:'M8 4l6 6-6 6',pen:'M4 16l1-4 8-8 3 3-8 8-4 1z',not:'M7 15.5V4.5l9-2v11M7 15.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM16 13.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z'};
+const I={spela:'M7 5l8 5-8 5z',ut:'M7 5h8v8M15 5L5 15',ner:'M5 8l5 5 5-5',bok:'M10 5.5C8.5 4 6 3.5 3 3.5v11.500c3 0 5.500.5 7 2 1.500-1.500 4-2 7-2V3.500c-3 0-5.500.5-7 2zM10 5.500V17',lista:'M7.500 5H17M7.500 10H17M7.500 15H17M3.500 5h.01M3.500 10h.01M3.500 15h.01',check:'M4 10.5l4 4 8-9',back:'M12 4l-6 6 6 6',fwd:'M8 4l6 6-6 6',pen:'M4 16l1-4 8-8 3 3-8 8-4 1z',not:'M7 15.5V4.5l9-2v11M7 15.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM16 13.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z'};
 
 // ---- Data: ett dokument per prov, i användarens egen privata del ----
 let col=null,live=false,loaded=false,dead=false,base=new Map(),pend=new Map(),chain=new Map(),tok=0;
@@ -296,7 +319,7 @@ function ton(f,at,len,g,to,att=.012){
   v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+att);v.gain.exponentialRampToValueAtTime(.0001,t+len);
   o.connect(v);v.connect(to||out);if(!to)v.connect(verb);o.start(t);o.stop(t+len+.05);
 }
-const J={tap:[[523,0,.18,.07]],open:[[392,0,.4,.07],[587,.06,.5,.06]],ok:[[523,0,.5,.09],[659,.08,.5,.08],[784,.16,.9,.08]],tick:[[659,0,.4,.1],[988,.08,.8,.08]],off:[[440,0,.3,.06]],del:[[440,0,.4,.07],[330,.1,.6,.07]],glad:[[523,0,.9,.07],[659,.14,.9,.07],[784,.28,1.1,.07],[1047,.42,1.5,.05]],pip:[[587,0,.5,.06],[698,.09,.7,.05]],trist:[[440,0,.6,.06],[392,.2,.7,.055],[330,.42,1,.05]],växa:[[523,0,.8,.06],[659,.1,.8,.06],[784,.2,.9,.06],[988,.3,1,.05],[1319,.42,1.5,.035]],ner:[[523,0,.25,.05],[440,.05,.3,.045]],l1:[[523,0,.9,.09],[784,.05,.9,.05]],l2:[[440,0,.7,.09],[523,.12,.8,.08]],l3:[[330,0,.6,.11],[247,.2,.9,.11]]};
+const J={tap:[[523,0,.18,.07]],open:[[392,0,.4,.07],[587,.06,.5,.06]],ok:[[523,0,.5,.09],[659,.08,.5,.08],[784,.16,.9,.08]],tick:[[659,0,.4,.1],[988,.08,.8,.08]],off:[[440,0,.3,.06]],del:[[440,0,.4,.07],[330,.1,.6,.07]],glad:[[523,0,.9,.07],[659,.14,.9,.07],[784,.28,1.1,.07],[1047,.42,1.5,.05]],pip:[[587,0,.5,.06],[698,.09,.7,.05]],trist:[[440,0,.6,.06],[392,.2,.7,.055],[330,.42,1,.05]],växa:[[523,0,.8,.06],[659,.1,.8,.06],[784,.2,.9,.06],[988,.3,1,.05],[1319,.42,1.5,.035]],start:[[392,0,.7,.06],[523,.13,.8,.06],[659,.26,1.1,.05]],klar:[[523,0,.9,.07],[659,.1,.9,.07],[784,.2,1,.07],[1047,.3,1.4,.06],[1319,.46,1.8,.04]],ner:[[523,0,.25,.05],[440,.05,.3,.045]],l1:[[523,0,.9,.09],[784,.05,.9,.05]],l2:[[440,0,.7,.09],[523,.12,.8,.08]],l3:[[330,0,.6,.11],[247,.2,.9,.11]]};
 const play=k=>{if(S.tap&&audio())J[k].forEach(a=>ton(...a))};
 const sndIcon=()=>{$('snd').innerHTML=svg(S.tap?'M3 8v4h3l4 3.5V4.5L6 8zM13 7.5a4 4 0 0 1 0 5M15.5 5a7.5 7.5 0 0 1 0 10':'M3 8v4h3l4 3.5V4.5L6 8zM13.5 8l4 4M17.5 8l-4 4');$('snd').setAttribute('aria-label','Ljudeffekter');$('snd').setAttribute('aria-pressed',S.tap)};
 const sndSet=v=>{S.tap=v;try{localStorage.setItem('xtrack-ljud',JSON.stringify(S))}catch{}sndIcon();if(v)play('ok');else tyst();toast(v?'Ljudeffekter på':'Ljudeffekter av')};
@@ -325,17 +348,29 @@ function ledsen(g){
   const t=today(),senast=g[0]?Math.max(...g.map(x=>+day(x.d))):0,m=all().filter(e=>e.date>=t).flatMap(e=>e.sessions.filter(s=>!s.done&&s.date<t).map(s=>+day(s.date))).filter(x=>x>senast);
   return !!m.length&&Date.now()-(senast||Math.min(...m))>=4*864e5;
 }
+const BERÖM=['Snyggt! Det där minns jag.','Ett pass till i minnet.','Nu blev jag glad.','Klart! Vi andas ut.','Så ska det se ut.'];
+// Pluggtips ur forskning. Källan visas under tipset.
+const TIPS=[
+  ['Förhör dig själv i stället för att läsa om.','61 mot 40 procent mindes texten efter en vecka. Roediger och Karpicke, 2006'],
+  ['Sprid plugget på flera dagar.','En av de två bästa av tio metoder. Dunlosky m.fl., 2013'],
+  ['En vecka kvar? Repetera efter ungefär två dagar.','Mer än 1 350 personer testades. Cepeda m.fl., 2008'],
+  ['Plugga som om du ska lära ut det.','Då mindes man huvudpunkterna bättre. Nestojko m.fl., 2014'],
+  ['Byt ut överstrykningen mot egna frågor.','Att stryka över gav låg nytta. Dunlosky m.fl., 2013'],
+  ['Sov ungefär lika länge varje natt.','Jämn sömn hängde ihop med bättre resultat. Okano m.fl., 2019','natt'],
+  ['Blanda olika sorters mattetal.','61 mot 38 procent rätt på provet. Rohrer m.fl., 2020','matte']];
 function pepp(g){
-  const t=today(),a=all().filter(e=>e.date>=t),e=a[0],n=e?until(e.date):0,td=a.flatMap(e=>e.sessions.filter(s=>s.date===t).map(s=>({e,s}))),q=td.find(x=>!x.s.done);
-  if(ledsen(g))return ['Jag saknar våra pluggpass. Ska vi ta ett kort idag?','Femton minuter räcker för att göra mig glad.','Det gör inget att några pass missades. Vi börjar om idag.'];
-  if(!e)return ['Hej! Jag vilar här tills nästa prov.','Lägg in ett prov, så hjälps vi åt.'];
-  if(n===0)return ['Idag gäller det. Andas lugnt.','Ta en uppgift i taget. Du klarar det här.','Börja med det du kan, så släpper nerverna.'];
-  if(!q&&(td.length||g[0]?.d===t))return ['Klart för idag. Nu vilar vi.','Bra jobbat idag! Jag är stolt över dig.','Det du gjorde idag slipper du göra sen.'];
-  if(n===1)return ['Imorgon är det dags. Repetera lugnt.','Sov gott i natt, det hjälper minnet.','Du har kommit så här långt. Nu landar vi det.'];
-  if(q)return ['Dagens pass fixar vi tillsammans.','Börja med fem minuter, resten går lättare.','Lägg bort det som stör, så går det fortare.'];
-  if(n<=7)return lv(e)===3?['Det känns svårt nu, men vi tar en bit i taget.',`${n} dagar kvar. Lite varje dag räcker långt.`,'Det svåraste först, sedan blir resten lätt.']:[`${n} dagar kvar. Vi hinner det här.`,'Lite varje dag räcker långt.','Du har koll. Fortsätt i lugn takt.'];
-  return ['Gott om tid. Vi tar det lugnt.','Lite i taget blir mycket till slut.','Vila är också en del av plugget.'];
+  const t=today(),a=all().filter(e=>e.date>=t),e=a[0],n=e?until(e.date):0,td=a.flatMap(e=>e.sessions.filter(s=>s.date===t).map(s=>({e,s}))),q=td.find(x=>!x.s.done),h=new Date().getHours(),Ä=e?.subject;
+  if(ledsen(g))return ['Jag saknar våra pluggpass. Ska vi ta ett kort idag?','Femton minuter räcker för att göra mig glad.','Det gör inget att några pass missades. Vi börjar om idag.','Du kan flytta ett missat pass till idag.'];
+  if(!e)return ['Hej! Jag vilar här tills nästa prov.','Lägg in ett prov, så hjälps vi åt.','Inget prov på gång. Njut av lugnet.'];
+  if(n===0)return [`${Ä} idag. Andas lugnt.`,'Ta en uppgift i taget. Du klarar det här.','Börja med det du kan, så släpper nerverna.','Läs frågan två gånger innan du svarar.'];
+  if(h>=21||h<4)return q?['Ett lugnt pass, sedan sover vi.','Det är sent. Ett kort pass räcker.','Ta det viktigaste först, sedan vilar vi.']:['Sömn hjälper minnet. Vila nu.','Bra kämpat idag. Sov gott.',n===1?'Lägg fram det du behöver, så blir morgonen lugn.':'Imorgon fortsätter vi.'];
+  if(!q&&(td.length||g[0]?.d===t))return ['Klart för idag. Nu vilar vi.','Bra jobbat idag! Jag är stolt över dig.','Det du gjorde idag slipper du göra sen.','Skönt, dagens plugg är gjort.'];
+  if(n===1)return [`${Ä} imorgon. Repetera lugnt.`,'Sov gott i natt, det hjälper minnet.','Du har kommit så här långt. Nu landar vi det.'];
+  if(q)return [`Dagens pass är ${q.e.subject}. Vi fixar det.`,'Börja med fem minuter, resten går lättare.','Lägg bort det som stör, så går det fortare.','Tryck på passet, så startar vi tillsammans.'];
+  if(n<=7)return [`${Ä} om ${n} dagar. Ett pass i taget.`,...(lv(e)===3?['Det känns svårt nu, men vi tar en bit i taget.','Det svåraste först, sedan blir resten lätt.']:['Vi hinner det här.','Fortsätt i lugn takt.']),'Lite varje dag räcker långt.'];
+  return [`${n} dagar till ${Ä}. Vi tar det lugnt.`,'Lite i taget blir mycket till slut.','Vila är också en del av plugget.','Gott om tid. Bra att du planerar.'];
 }
+let tipS='',ti=Math.floor(Math.random()*TIPS.length);
 const palText=g=>{const l=pepp(g);return l[(Math.floor(Date.now()/864e5)+pi)%l.length]};
 const setM=t=>{if(palM.textContent===t)return;palM.textContent=t;if(!still.matches)palM.animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:450,easing:'ease-out'})};
 function palSync(){
@@ -343,18 +378,23 @@ function palSync(){
   palB.setAttribute('aria-label','Klappa '+namn());
   if(Date.now()>=hold)setM(palText(g));
   pal.querySelector('.vx i').style.width=(k<5?(n-(STEG[k-1]||0))/(STEG[k]-(STEG[k-1]||0))*100:100)+'%';
-  palS.textContent=n?`${n} pass klar${n>1?'a':'t'}. ${k<5?STEG[k]-n+' till '+MER[k]:'Jag är i full blom'}.`:'Gör ett pass, '+MER[0]+'.';
+  palS.textContent=tipS&&Date.now()<hold?tipS:n?`${n} pass klar${n>1?'a':'t'}. ${k<5?STEG[k]-n+' till '+MER[k]:'Jag är i full blom'}.`:'Gör ett pass, '+MER[0]+'.';
 }
 const say=(t,ms)=>{hold=Date.now()+ms;setM(t);clearTimeout(holdT);holdT=setTimeout(palSync,ms+20)};
 const mood=(c,ms)=>{pal.classList.remove('awake','happy');pal.classList.add(c);clearTimeout(moodT);moodT=setTimeout(()=>pal.classList.remove(c),ms)};
 let rad=0;const nästa=l=>l[rad++%l.length];
-function glad(before,after){
-  const up=steg(after)>steg(before);mood('happy',5200);play(up?'växa':'glad');
-  say(up?['Titta, något gror!','Ett nytt blad. Tack vare dig.','En knopp! Vi är på väg.','Jag blommar!','Full blom. Så stolt över dig.'][steg(after)-1]:nästa(['Snyggt! Det där minns jag.','Ett pass till i minnet.','Nu blev jag glad.','Klart! Vi andas ut.']),5200);
-  if(!still.matches)palB.firstElementChild.animate([{transform:'none'},{transform:'scale(1.08,.9)',offset:.15},{transform:'translateY(-14px) scale(.95,1.06)',offset:.42},{transform:'scale(1.06,.94)',offset:.7},{transform:'none'}],{duration:1100,easing:'ease-in-out',iterations:2});
+function glad(before,after,e){
+  tipS='';const full=e?.sessions.length>1&&e.sessions.every(s=>s.done),up=steg(after)>steg(before);mood('happy',5200);play(up||full?'växa':'glad');
+  say(full?`Alla pass till ${e.subject} är klara!`:up?['Titta, något gror!','Ett nytt blad. Tack vare dig.','En knopp! Vi är på väg.','Jag blommar!','Full blom. Så stolt över dig.'][steg(after)-1]:nästa(BERÖM),5200);
+  if(!still.matches)palB.firstElementChild.animate([{transform:'none'},{transform:'scale(1.08,.9)',offset:.15},{transform:'translateY(-14px) scale(.95,1.06)',offset:.42},{transform:'scale(1.06,.94)',offset:.7},{transform:'none'}],{duration:1100,easing:'ease-in-out',iterations:full?3:2});
 }
 function klapp(){
-  pi++;hold=0;mood('awake',3600);setM(palText(gjort()));play(pal.classList.contains('sad')?'trist':'pip');
+  pi++;hold=0;tipS='';mood('awake',3600);
+  if(pi%3===2){ // vart tredje tryck blir ett pluggtips
+    const t=today(),matte=/matte|matem|fysik/i.test(all().find(e=>e.date>=t)?.subject||''),l=TIPS.filter(x=>x[2]!=='matte'||matte),[a,b]=l[ti++%l.length];
+    tipS=b;say(a,11000);palS.textContent=b;
+  }else palSync();
+  play(pal.classList.contains('sad')?'trist':'pip');
   if(!still.matches)palB.firstElementChild.animate([{transform:'none'},{transform:'scale(1.1,.88)',offset:.25},{transform:'scale(.96,1.05)',offset:.6},{transform:'none'}],{duration:750,easing:'ease-in-out'});
 }
 { // luta sig mot fingret, titta dit man pekar
@@ -376,10 +416,11 @@ const progress=e=>{const n=e.sessions.length,k=e.sessions.filter(s=>s.done).leng
 const when=e=>fShort(e.date)+(e.time?' kl. '+esc(e.time):'');
 const fMon=F({month:'short'}),sal=e=>/^[a-zåäö]?\d/i.test(e.place||'')?'sal '+e.place:e.place;
 const card=e=>`<a class="card${cls(e)}" href="#${esc(e.id)}" style="color:inherit;text-decoration:none"><span class="tile"><b>${day(e.date).getDate()}</b><small>${fMon(e.date).replace('.','')}</small></span><div class="cb"><p class="d">${ord(e)} ${om(e.date)}${e.time?', kl. '+esc(e.time):''}</p><h3>${esc(e.subject)}</h3>${e.topic?`<p>${esc(e.topic)}</p>`:''}${progress(e)}</div>${mark(e,42)}</a>`;
-const sRow=(e,s,home)=>`<li class="row${s.done?' done':''}"><button class="tick" id="k-${esc(s.id)}" role="checkbox" aria-checked="${!!s.done}" aria-label="Klart: ${esc(s.what||e.subject)}, ${near(s.date)}" data-a="tick" data-e="${esc(e.id)}" data-s="${esc(s.id)}"><i>${svg(I.check,16)}</i></button>
- ${home?`<a class="t" href="#${esc(e.id)}"><b>${esc(e.subject)}</b><span>${[home>1&&near(s.date),s.time&&'kl. '+esc(s.time),mins(s.min),esc(s.what)].filter(Boolean).join(', ')}</span></a>`
- :`<div class="t"><b>${near(s.date)}${s.time?' kl. '+esc(s.time):''}</b><span>${[mins(s.min),esc(s.what),s.date>e.date&&'efter '+best(e).toLowerCase()].filter(Boolean).join(', ')}</span></div>
- <button class="edit" id="e-${esc(s.id)}" aria-label="Ändra pluggpass ${near(s.date)}" data-a="pass" data-e="${esc(e.id)}" data-s="${esc(s.id)}">${svg(I.pen)}</button>`}</li>`;
+const sRow=(e,s,home)=>{const D=`data-e="${esc(e.id)}" data-s="${esc(s.id)}"`,miss=!s.done&&s.date<today()&&e.date>=today(),
+  tx=home?`<b>${esc(e.subject)}</b><span>${[home>1&&near(s.date),s.time&&'kl. '+esc(s.time),mins(s.min),esc(s.what)].filter(Boolean).join(', ')}</span>`:`<b>${near(s.date)}${s.time?' kl. '+esc(s.time):''}</b><span>${[mins(s.min),esc(s.what),s.date>e.date&&'efter '+best(e).toLowerCase()].filter(Boolean).join(', ')}</span>`;
+  return `<li class="row${s.done?' done':''}"><button class="tick" id="k-${esc(s.id)}" role="checkbox" aria-checked="${!!s.done}" aria-label="Klart: ${esc(s.what||e.subject)}, ${near(s.date)}" data-a="tick" ${D}><i>${svg(I.check,16)}</i></button>
+ ${!s.done?`<button class="t${home?'':' dt'}" id="g-${esc(s.id)}" data-a="start" ${D}>${tx}</button>`:home?`<a class="t" href="#${esc(e.id)}">${tx}</a>`:`<div class="t dt">${tx}</div>`}
+ ${miss?`<button class="btn flyt" id="f-${esc(s.id)}" data-a="flytta" ${D}>Flytta</button>`:home?(s.done?'':`<span class="spela" aria-hidden="true">${svg(I.spela,18)}</span>`):`<button class="edit" id="e-${esc(s.id)}" aria-label="Ändra pluggpass ${near(s.date)}" data-a="pass" ${D}>${svg(I.pen)}</button>`}</li>`};
 
 function vHome(){
   const a=all(),up=a.filter(e=>until(e.date)>=0),old=a.filter(e=>until(e.date)<0).reverse(),t=today();
@@ -472,6 +513,13 @@ let sheet=null;
 const inp=(id,l,v,at='',hint='')=>`<label for="f-${id}">${l}${hint?` <small>${hint}</small>`:''}<input id="f-${id}" name="${id}" value="${esc(v)}" ${at}></label>`;
 const frame=(t,body,ok,del)=>`<form novalidate><div class="fh"><h2 id="sh-t">${t}</h2><button type="button" class="btn" data-a="close">Avbryt</button></div>${body}<p class="err" id="f-err" role="alert"></p><div class="foot">${del?'<button type="button" class="btn del" data-a="del">Ta bort</button>':''}<button class="btn main" id="f-ok">${ok}</button></div></form>`;
 const forms={
+  start(e,s){
+    if(T&&tPass())return `<form novalidate><div class="fh"><h2 id="sh-t">Du har redan ett pass igång</h2></div><p style="color:var(--soft)">Avsluta passet i ${esc(tPass().e.subject)} innan du startar ett nytt.</p><p class="err" id="f-err"></p><div class="foot"><button type="button" class="btn" data-a="close">Stäng</button><button type="button" class="btn main" data-a="topen">Öppna timern</button></div></form>`;
+    return `<form novalidate><div class="fh"><h2 id="sh-t">Vill du starta pluggpasset?</h2></div><p style="color:var(--soft)">${esc(e.subject)}${s.what?', '+esc(s.what):''}</p>
+    <fieldset><legend>Minuter</legend><div class="step"><button type="button" class="btn" data-a="step" data-n="-5" aria-label="5 minuter mindre">−</button><input id="f-tmin" name="tmin" aria-label="Minuter" type="number" inputmode="numeric" min="1" max="600" value="${+s.min||45}"><button type="button" class="btn" data-a="step" data-n="5" aria-label="5 minuter mer">+</button></div></fieldset>
+    <p class="err" id="f-err" role="alert"></p><div class="foot"><button type="button" class="btn" data-a="close">Inte nu</button><button class="btn main" id="f-ok">Starta</button></div>${route()===e.id?'':`<a class="visa" href="#${esc(e.id)}" data-a="close">Visa ${best(e).toLowerCase()}</a>`}</form>`},
+  stopp(){return `<form novalidate><div class="fh"><h2 id="sh-t">Avsluta passet?</h2></div><p style="color:var(--soft)">Du har ${klocka(kvar())} kvar.</p><p class="err" id="f-err"></p><button class="btn main" id="f-ok">Fortsätt plugga</button><button type="button" class="btn" data-a="tklar">Bocka av som klart</button><button type="button" class="btn" style="color:#ff9d94" data-a="tstopp">Avsluta utan att bocka av</button></form>`},
+  flytta(e,s){const D=`data-e="${esc(e.id)}" data-s="${esc(s.id)}"`;return `<form novalidate><div class="fh"><h2 id="sh-t">Flytta passet</h2><button class="btn" id="f-ok">Avbryt</button></div><p style="color:var(--soft)">${esc(e.subject)}, missat ${near(s.date).toLowerCase()}</p><p class="err" id="f-err"></p><button type="button" class="btn main" data-a="flytt" data-n="0" ${D}>Till idag</button>${until(e.date)>0?`<button type="button" class="btn" data-a="flytt" data-n="1" ${D}>Till imorgon</button>`:''}<button type="button" class="btn" data-a="pass" ${D}>Välj en annan dag</button></form>`},
   account(){return `<form novalidate><div class="fh"><h2 id="sh-t">Notiser och konto</h2><button class="btn" id="f-ok">Klar</button></div>
     <p style="color:var(--soft)">Du får en notis:</p><ul class="minne"><li><b>Före varje pluggpass</b><span>1 timme innan</span></li><li><b>Dagen före provet</b><span>på morgonen, kl. 07</span></li><li><b>När Piko är ledsen</b><span>efter 4 dagar utan plugg</span></li></ul><p style="color:var(--soft)">En notis kan komma ungefär en halvtimme sent.</p>
     <button type="button" class="btn main" data-a="notis">Slå på notiser</button><p class="pre" id="f-pre" role="status">${window.Notification?.permission==='granted'?'Notiser är tillåtna på den här enheten.':'Notiser är inte påslagna än.'}</p>
@@ -515,10 +563,11 @@ const close=()=>{const D=$('sheet');if(!D.open||D.classList.contains('bye'))retu
 $('sheet').addEventListener('close',()=>{sheet=null;$('sheet').classList.remove('bye');document.body.append($('toast'));$('sheet').innerHTML='';render()});
 $('sheet').addEventListener('input',ev=>{$('f-err').textContent='';preview()});
 $('sheet').addEventListener('submit',ev=>{
-  ev.preventDefault();if(!sheet||$('sheet').classList.contains('bye'))return;if(sheet.kind==='pal'||sheet.kind==='account')return close();const v=val(),k=sheet.kind,bad=(t,f)=>{$('f-err').textContent=t;$('f-'+f)?.focus()};
+  ev.preventDefault();if(!sheet||$('sheet').classList.contains('bye'))return;if(/^(pal|account|stopp|flytta)$/.test(sheet.kind))return close();const v=val(),k=sheet.kind,bad=(t,f)=>{$('f-err').textContent=t;$('f-'+f)?.focus()};
   const e=sheet.e?get(sheet.e):null;if(sheet.e&&!e){close();return}
   const put=(key,item)=>save(e.id,{...e,[key]:sheet.s?e[key].map(x=>x.id===sheet.s?{...x,...item}:x):[...e[key],item]});
   let ok;
+  if(k==='start'){const s=e.sessions.find(s=>s.id===sheet.s),m=+v.tmin;if(!s)return close();if(!Number.isInteger(m)||m<1||m>600)return bad('Skriv minuter mellan 1 och 600.','tmin');close();play('start');return tStart(e,s,m)}
   if(k==='exam'){
     if(!v.subject)return bad('Skriv vilket ämne det är.','subject');if(!okDate(v.date))return bad('Välj ett datum.','date');
     const id=e?.id||uid('p');ok=save(id,{links:[],sessions:[],info:'',...e,...v});
@@ -550,17 +599,24 @@ document.addEventListener('click',ev=>{
   if(a==='account')return open(a);
   if(a==='notis')return void notiserPå();
   if(a==='logout')return void loggaUt();
+  if(a==='start'&&T&&T.s===sid&&tPass())return tÖppna();
   if(forms[a])return live?open(a,{e:eid,s:sid,d}):toast('Dina prov har inte hämtats än. Försök igen om en stund.');
   if(a==='poke')klapp();
+  if(a==='tmin')tMin();
+  if(a==='topen'){close();setTimeout(tÖppna,b.id==='mini'?0:240)}
+  if(a==='tpaus')tPaus();
+  if(a==='tstopp'){tBort();close();tStäng()}
+  if(a==='tklar'&&T){T.paus=null;T.end=Date.now();tSpara();close()}
+  if(a==='flytt'){const e=get(eid),s=e?.sessions.find(s=>s.id===sid),dag=plus(today(),+n),sätt=d=>{const c=get(eid);return c&&save(eid,{...c,sessions:c.sessions.map(q=>q.id===sid?{...q,date:d}:q)})};if(s&&sätt(dag)){close();toast(`Passet flyttades till ${near(dag).toLowerCase()}`,()=>sätt(s.date))}}
   if(a==='kind'){$('f-kind').value=n;lvlSync()}
   if(a==='close')close();
-  if(a==='tick'){const e=get(eid);if(e&&save(eid,{...e,sessions:e.sessions.map(s=>{if(s.id!==sid)return s;const {doneAt,...r}=s;return s.done?{...r,done:false}:{...r,done:true,doneAt:today()}})})){const on=get(eid).sessions.find(s=>s.id===sid)?.done;if(!on)play('off');if(on){const n=summa(gjort()).n;burst('k-'+sid);glad(n-1,n)}else{hold=0;palSync()}}}
+  if(a==='tick'){const e=get(eid);if(e&&save(eid,{...e,sessions:e.sessions.map(s=>{if(s.id!==sid)return s;const {doneAt,...r}=s;return s.done?{...r,done:false}:{...r,done:true,doneAt:today()}})})){const on=get(eid).sessions.find(s=>s.id===sid)?.done;if(!on)play('off');if(on){const n=summa(gjort()).n;burst('k-'+sid);glad(n-1,n,get(eid))}else{hold=0;palSync()}}}
   if(a==='rate'){const e=get(eid),l=String(e?.level)===n?'':n;if(e&&save(eid,{...e,level:l}))play(l?'l'+l:'off')}
   if(a==='lvl'){const i=$('f-level');i.value=i.value===n?'':n;lvlSync();play(i.value?'l'+n:'off')}
   if(a==='day'){calD=d;render();if(!still.matches)$('dag')?.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'})}
   if(a==='fold'){const o=!öppna.has(eid),f=$('fb-'+eid);öppna[o?'add':'delete'](eid);b.setAttribute('aria-expanded',o);f.classList.toggle('on',o);f.inert=!o;last=vAlla();play(o?'open':'ner')}
   if(a==='month'){const x=day(calM);x.setMonth(x.getMonth()+ +n);calM=iso(x);calD=calM.slice(0,7)===today().slice(0,7)?today():calM;render();if(!still.matches)$('view').querySelector('.days').animate([{opacity:0,transform:`translateX(${n*28}px)`},{opacity:1,transform:'none'}],{duration:480,easing:'cubic-bezier(.2,.8,.2,1)'})}
-  if(a==='step'){const i=$('f-days');i.value=Math.max(1,Math.min(90,(+i.value||0)+ +n));preview()}
+  if(a==='step'){const i=b.parentNode.querySelector('input'),v=+i.value||0;i.value=Math.max(1,Math.min(+i.max,v===1&&n==='5'?5:v+ +n));$('f-err').textContent='';preview()}
   if(a==='del'){
     const {kind,e:id,s}=sheet,e=get(id);if(!e)return close();
     if(kind==='exam'){const d=e.sessions.filter(x=>x.done),kom=m=>{if(!d.length)return;const k=cfg().kept||{};save('settings',{...cfg(),kept:{n:(+k.n||0)+m*d.length,min:(+k.min||0)+m*d.reduce((a,x)=>a+(+x.min||0),0)}})}; // kompisen glömmer inte passen
@@ -623,7 +679,7 @@ async function notiserPå(){
 }
 async function loggaUt(){
   try{if(token)await F_.deleteDoc(F_.doc(db,'users',user.uid,'devices',token))}catch{}
-  await A.signOut(auth);location.reload();
+  tBort();await A.signOut(auth);location.reload();
 }
 async function start(){
   try{
@@ -660,7 +716,7 @@ function vätska(klar,done){
       x.restore();kant(Math.min(1,t*3));
     }else{
       if(!full){full=true;klar()}
-      x.fillStyle=g;x.fill(P);const q=Math.min(1,(ms-T)/G),X=-40+q*280; // ett ljusstråk glider över glaset
+      x.fillStyle=g;x.fill(P);const q=Math.min(1,(ms-T)/G),X=-40+q*335; // ett ljusstråk glider över glaset
       x.save();x.clip(P);const l=x.createLinearGradient(X-34,0,X+34,34);l.addColorStop(0,'#fff0');l.addColorStop(.5,'#ffffffb8');l.addColorStop(1,'#fff0');x.fillStyle=l;x.fillRect(20,20,160,160);x.restore();
       kant(1-Math.max(0,q-.6)/.4);if(q===1)return done();
     }
@@ -669,7 +725,7 @@ function vätska(klar,done){
 }
 function introStart(){
   const c=$('iw'),ord_=$('itw'),mitt=q=>[q.x+q.width/2,q.y+q.height/2],mjuk='cubic-bezier(.2,.8,.2,1)';
-  const C=c.getBoundingClientRect(),[cx,cy]=mitt(C),till=q=>{const [a,b]=mitt(q);return `translate(${a-cx}px,${b-cy}px) scale(${q.width/C.width})`};
+  const till=q=>{const C=$('ih').getBoundingClientRect(),[cx,cy]=mitt(C),[a,b]=mitt(q);return `translate(${a-cx}px,${b-cy}px) scale(${q.width/C.width})`};
   $('ik').innerHTML=ansikte;$('ik').className='awake';const kik=$('ik').firstElementChild;kik.querySelector('.pl>g').classList.add('on');
   fram($('ix'),[{transform:'scale(.82)'},{transform:'none'}],1000,0,mjuk);
   fram($('ig'),[{opacity:0,transform:'scale(.5)'},{opacity:1,transform:'none'}],1500,150,'ease-in-out');
@@ -677,7 +733,8 @@ function introStart(){
     fram($('ix'),[{transform:'none'},{transform:'scale(1.05)',offset:.4},{transform:'none'}],700,0,'ease-in-out');
     fram($('ir'),[{opacity:.7,transform:'scale(.8)'},{opacity:0,transform:'scale(2.3)'}],1000,0,'cubic-bezier(.1,.6,.3,1)');
     fram(kik,[{transform:'translateY(120%)'},{transform:'none'}],620,60,'cubic-bezier(.25,1.35,.4,1)');
-  },()=>setTimeout(()=>{
+  },()=>setTimeout(async()=>{
+    await Promise.race([document.fonts?.ready,wait(800)]);if(!intro.isConnected)return;
     const B=till($('ib').getBoundingClientRect());
     fram(kik,[{transform:'none'},{transform:'translateY(120%)'}],260,0,'ease-in');
     fram(c,[{transform:'none'},{transform:B}],800,140);
@@ -688,10 +745,132 @@ function introStart(){
       const L=$('logo').getBoundingClientRect(),t=$('lt').getBoundingClientRect(),w=ord_.getBoundingClientRect();if(!L.width)return introUt();
       fram($('ip'),[{opacity:1},{opacity:0}],260,0,'ease-out');fram($('ig'),[{opacity:.55},{opacity:0}],400);setTimeout(in_,430);fram($('ibg'),[{opacity:1},{opacity:0}],620,430,'ease-in-out').onfinish=()=>intro.remove();
       fram(ord_,[{transform:'none'},{transform:`translate(${t.x-w.x}px,${t.y-w.y}px) scale(${t.height/w.height})`}],850);
-      fram(c,[{transform:B},{transform:till(L)}],850);
+      fram(c,[{transform:till($('ib').getBoundingClientRect())},{transform:till(L)}],850);
     },1650);
   },350));
 }
+// ---- Timer: Piko flyter i ett glas som fylls medan passet pågår ----
+// Sluttiden sparas i telefonen, så passet räknas även när appen är stängd.
+let T=null,slut=false,traf=0,tapp=null;const tv={L:.12,amp:1,now:0,r:null,t:''};
+try{T=JSON.parse(localStorage.getItem('xtrack-timer'))}catch{}
+const tSpara=()=>{try{T?localStorage.setItem('xtrack-timer',JSON.stringify(T)):localStorage.removeItem('xtrack-timer')}catch{}};
+const kvar=()=>!T?0:Math.min(T.ms,Math.max(0,T.paus??T.end-Date.now()));
+const tPass=()=>{const e=T&&get(T.e),s=e?.sessions.find(s=>s.id===T.s);return s?{e,s}:null};
+const klocka=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const autoLjud=k=>{ // utan tryck: bara om ljudet redan är igång, annars skulle det komma för sent
+  if(!S.tap)return;if(navigator.userActivation?.isActive)return play(k);if(!ac)return;
+  const a=ac,t=Date.now();a.resume().then(()=>{if(a===ac&&Date.now()-t<400)play(k)}).catch(()=>{})};
+$('o-p').innerHTML=ansikte;const tPiko=$('o-p').firstElementChild;
+const glas=(k,o)=>[$('o-in'),$('o-c')].map(x=>x.animate(k,o))[1],glasO=v=>{$('o-in').style.opacity=$('o-c').style.opacity=v};
+const orbC=$('o-c'),ox=orbC.getContext('2d');
+function siffror(ms){
+  const t=klocka(ms);tv.r=ms;if(t===tv.t)return;tv.t=t;const D=$('t-d'),g=[...t];
+  if(D.children.length!==g.length)D.innerHTML=g.map(c=>`<span>${c}</span>`).join('');
+  else g.forEach((c,i)=>{const q=D.children[i];if(q.textContent===c)return;q.textContent=c;if(!still.matches&&!slut)q.animate([{transform:'translateY(-.22em)',opacity:0},{transform:'none',opacity:1}],{duration:340,easing:'cubic-bezier(.2,.8,.2,1)'})});
+}
+function ritaOrb(t){
+  const D=orbC.clientWidth;if(!D)return;const k=Math.min(3,devicePixelRatio||1),px=Math.round(D*k);if(orbC.width!==px)orbC.width=orbC.height=px;
+  const x=ox,R=D/2,A=(still.matches?0:D*.022)*tv.amp,y=D*(1-tv.L);
+  const yta=(X,s,f)=>y+f+A*Math.sin(X/D*7+t*s)+A*.45*Math.sin(X/D*13-t*s*.7);
+  const våg=(s,f)=>{x.beginPath();x.moveTo(-2,yta(-2,s,f));for(let X=4;X<=D+4;X+=6)x.lineTo(X,yta(X,s,f))};
+  x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,D,D);x.save();x.beginPath();x.arc(R,R,R-1,0,7);x.clip();
+  våg(1.1,-D*.02);x.lineTo(D+4,D);x.lineTo(-2,D);x.globalAlpha=.32;x.fillStyle='#a9c4ff';x.fill();
+  const g=x.createLinearGradient(0,y,0,Math.max(D,y+40));g.addColorStop(0,'#6f9dff');g.addColorStop(.45,'#3a6ef5');g.addColorStop(1,'#1c45c9');
+  våg(1.5,0);x.lineTo(D+4,D);x.lineTo(-2,D);x.globalAlpha=.86;x.fillStyle=g;x.fill();
+  våg(1.5,0);x.globalAlpha=.6;x.strokeStyle='#dfeaff';x.lineWidth=1.6;x.stroke();
+  x.fillStyle='#fff';if(!still.matches)for(let i=0;i<9;i++){const q=(t*(.045+i%3*.018)*(1+tv.amp*.5)+i*.137)%1,by=D-q*D*.95;if(by>y+12){x.globalAlpha=.24*(1-q);x.beginPath();x.arc(D*(.2+.6*((i*.37)%1))+Math.sin(t*1.3+i)*5,by,1.5+i%3*1.1,0,7);x.fill()}}
+  x.globalAlpha=1;const s=x.createRadialGradient(R,R,R*.72,R,R,R);s.addColorStop(0,'#fff0');s.addColorStop(1,'#a9c6ff38');x.fillStyle=s;x.fillRect(0,0,D,D);
+  x.lineCap='round';x.strokeStyle='#ffffff80';x.lineWidth=D*.017;x.beginPath();x.arc(R,R,R*.88,3.55,4.25);x.stroke();x.beginPath();x.arc(R,R,R*.88,4.42,4.5);x.stroke();
+  x.restore();x.strokeStyle='#b9d0ff66';x.lineWidth=1.5;x.beginPath();x.arc(R,R,R-1.2,0,7);x.stroke();
+  if(!tv.fri){const l=(yta(R+30,1.5,0)-yta(R-30,1.5,0))/60;$('o-p').style.transform=`translate(-50%,${yta(R,1.5,0)-$('o-p').offsetHeight*.74}px) rotate(${Math.atan(l)*.6}rad)`}
+}
+function tLoop(now){
+  traf=0;if($('tim').hidden||document.hidden)return;traf=requestAnimationFrame(tLoop);
+  const dt=now-tv.now;if(!slut&&dt<30)return;tv.now=now; // lugn takt, sparar batteri
+  if(!slut&&T){const m=.12+.74*(1-kvar()/T.ms);tv.L+=(m-tv.L)*Math.min(1,dt/500);tv.amp+=((T.paus!=null?.25:1)-tv.amp)*Math.min(1,dt/700)}
+  tv.fas=(tv.fas||0)+Math.min(80,dt)/1000*(.35+.65*tv.amp);ritaOrb(tv.fas);
+}
+const tKör=()=>{if(!traf)traf=requestAnimationFrame(tLoop)};
+const bak=v=>{for(const n of [document.querySelector('main'),$('nav'),$('mini')])n.inert=v;document.documentElement.style.overflow=v?'hidden':''};
+function tÖppna(){
+  const x=tPass();if(!x)return;const M=$('tim');T.v=1;tSpara();
+  $('t-n').textContent=x.e.subject;$('t-w').textContent=x.s.what||'Vi pluggar lugnt tillsammans';tKnapp();klä($('o-p'),summa(gjort()).n);
+  if(!slut)siffror(kvar());$('mini').hidden=true;document.body.classList.remove('med-tim');
+  if(M.hidden){M.hidden=false;bak(true);M.getAnimations().forEach(a=>a.cancel());if(!still.matches){M.animate([{opacity:0},{opacity:1}],{duration:380,easing:'ease-out'});$('orb').animate([{transform:'scale(.7)'},{transform:'none'}],{duration:800,easing:'cubic-bezier(.2,1.2,.3,1)'})}M.focus({preventScroll:true})}
+  tKör();
+}
+function tStäng(){
+  const M=$('tim');if(M.hidden)return;const ut=()=>{M.hidden=true;bak(false);nollst()};
+  if(still.matches)return ut();M.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(40px)'}],{duration:300,easing:'ease-in',fill:'forwards'}).onfinish=e=>{ut();e.target.cancel()};
+}
+function nollst(){ // ställ i ordning till nästa gång
+  const M=$('tim');M.classList.remove('fin','slut');for(const a of M.getAnimations({subtree:true}))if(!(a instanceof CSSAnimation))a.cancel();
+  $('o-p').className='';$('t-k').hidden=true;$('t-k').className='';$('t-s').textContent='';tv.fri=false;if(!T){tv.L=.12;tv.r=null;tv.t=''}
+}
+const tKnapp=()=>{$('t-p').textContent=T?.paus!=null?'Fortsätt':'Pausa';if(!slut)$('t-s').textContent=T?.paus!=null?'Pausad':'kvar'};
+const tMin=()=>{if(slut||!T)return;T.v=0;tSpara();tStäng();tKoll()};
+const tBort=()=>{T=null;tSpara();$('mini').hidden=true;document.body.classList.remove('med-tim')};
+function tStart(e,s,min){T={u:user?.uid,e:e.id,s:s.id,ms:min*6e4,min,end:Date.now()+min*6e4,paus:null,v:1};tv.L=.12;tv.r=null;tSpara();tÖppna()}
+function tPaus(){if(!T||slut)return;if(T.paus!=null){T.end=Date.now()+T.paus;T.paus=null}else T.paus=kvar();tSpara();tKnapp()}
+function tKoll(){
+  if(!T||slut||!live||!user)return;const x=tPass();
+  if(T.u!==user.uid||!x||x.s.done){tBort();return tStäng()}
+  const r=kvar(),fri=!document.hidden&&!intro.isConnected&&!$('sheet').open;
+  if(r<=0)return fri?void klartAnim(x):undefined;
+  if(document.hidden)return;
+  if(T.v&&$('tim').hidden&&fri)tÖppna();
+  if($('tim').hidden){$('mini').hidden=false;document.body.classList.add('med-tim');$('mi-t').textContent=klocka(r);$('mi-n').textContent=T.paus!=null?'Pausad':x.e.subject}
+  siffror(r);
+}
+const tween=(ms,f)=>new Promise(ok=>{let t0;const s=n=>{t0??=n;const p=Math.min(1,(n-t0)/ms);f(p);p<1?requestAnimationFrame(s):ok()};requestAnimationFrame(s)});
+const mjukt=p=>p<.5?4*p**3:1-(-2*p+2)**3/2;
+function stänk(x,y,n,bred,upp){ // droppar som kastas upp och faller
+  if(still.matches)return;for(let i=0;i<n;i++){const d=document.createElement('i'),a=(i/(n-1)-.5)*bred,h=upp*(.55+((i*7)%5)/9),z=5+i*3%7;d.className='dot';
+    d.style.cssText=`left:${x-z/2}px;top:${y-z/2}px;width:${z}px;height:${z}px;background:${['#dfeaff','#93b5ff','#5c8dfb'][i%3]};opacity:0`;$('tim').append(d);
+    d.animate([{transform:'none',opacity:1,easing:'cubic-bezier(.15,.6,.4,1)'},{transform:`translate(${a*.6}px,${-h}px)`,opacity:1,offset:.42,easing:'cubic-bezier(.6,0,.9,.5)'},{transform:`translate(${a}px,${h*.5}px) scale(.4)`,opacity:0}],{duration:1150+i%4*130,delay:i%3*35}).onfinish=()=>d.remove()}
+}
+const ringar=(el,n)=>{if(still.matches)return;for(let i=0;i<n;i++){const r=document.createElement('i');r.className='våg';el.append(r);r.animate([{transform:'scale(.96)',opacity:.85},{transform:'scale(1.75)',opacity:0}],{duration:1300,delay:i*190,easing:'cubic-bezier(.1,.6,.3,1)',fill:'both'}).onfinish=()=>r.remove()}};
+async function klartAnim(x){
+  slut=true;const fri=still.matches,r0=tv.r??T.ms,L0=tv.L,{e,s}=x,dag=iso(new Date(T.end)),min=T.min>=5?T.min:s.min,M=$('tim');
+  tÖppna();M.classList.add('fin');tv.fri=false;$('t-s').textContent='';siffror(r0);await wait(fri?0:420);
+  // 1. Glaset fylls och tiden rinner ner till noll
+  await tween(fri?1:r0>3000?2300:1300,p=>{const q=mjukt(p);tv.L=L0+(1.01-L0)*q;tv.amp=1+2.4*Math.sin(Math.PI*p);siffror(r0*(1-q))});tv.amp=1;
+  // 2. Piko hoppar till
+  const O=$('orb').getBoundingClientRect();$('o-p').className='happy';autoLjud('klar');ringar($('orb'),3);stänk(O.x+O.width/2,O.y+16,15,O.width*1.25,130);
+  if(!fri){
+    glas([{transform:'none'},{transform:'scale(1.07,.94)',offset:.18},{transform:'scale(.965,1.04)',offset:.42},{transform:'scale(1.015,.99)',offset:.7},{transform:'none'}],{duration:900,easing:'ease-in-out'});
+    tPiko.animate([{transform:'none',easing:'ease-in'},{transform:'scale(1.16,.8)',offset:.1,easing:'cubic-bezier(.1,.7,.4,1)'},{transform:'translateY(-88px) scale(.92,1.12)',offset:.33,easing:'cubic-bezier(.6,0,.9,.4)'},{transform:'scale(1.18,.8)',offset:.54,easing:'cubic-bezier(.1,.7,.4,1)'},{transform:'translateY(-34px) scale(.96,1.06)',offset:.7,easing:'cubic-bezier(.6,0,.9,.4)'},{transform:'scale(1.08,.92)',offset:.85},{transform:'none'}],{duration:1700});
+  }
+  const alla=e.sessions.every(q=>q.done||q.id===s.id),n=e.sessions.length,k=e.sessions.filter(q=>q.done).length;
+  $('t-d').innerHTML=`<b class="kl">${alla?'Alla pass klara!':'Klart!'}</b>`;
+  if(!fri)$('t-d').firstChild.animate([{opacity:0,transform:'scale(.7)'},{opacity:1,transform:'scale(1.06)',offset:.6},{opacity:1,transform:'none'}],{duration:620,easing:'cubic-bezier(.2,.8,.2,1)'});
+  await wait(fri?500:2000);
+  // 3. Glaset flyger ner i kryssrutan, som bockas av
+  const K=$('t-k');K.innerHTML=`<div class="kr"><span class="kb"><svg viewBox="0 0 20 20" width="24" height="24" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="${I.check}"/></svg></span><div><b><span>${esc(s.what||e.subject)}</span></b><small>${esc(s.what?e.subject+', ':'')}${mins(min)}</small></div></div><div class="bar"><i style="width:${k/n*100}%"></i></div><small id="kn">${k} av ${n} pluggpass klara</small>`;
+  K.hidden=false;const box=K.querySelector('.kb');
+  if(!fri){
+    K.animate([{opacity:0,transform:'translateY(26px) scale(.96)'},{opacity:1,transform:'none'}],{duration:560,easing:'cubic-bezier(.2,.9,.25,1)'});
+    $('t-d').animate([{opacity:1},{opacity:0,transform:'translateY(-14px)'}],{duration:300,fill:'forwards'});
+    await wait(480);const a=$('o-in').getBoundingClientRect(),b=box.getBoundingClientRect(),kq=K.getBoundingClientRect(),P=$('o-p').getBoundingClientRect(),dx=b.x+b.width/2-a.x-a.width/2,dy=b.y+b.height/2-a.y-a.height/2,nu=getComputedStyle($('o-p')).transform;
+    tv.fri=true;const py=kq.y+9-P.bottom+P.height*.09,bas=nu==='none'?'':nu;
+    $('o-p').animate([{transform:bas,easing:'cubic-bezier(.2,.7,.4,1)'},{transform:`translateY(${-46}px) ${bas}`,offset:.36,easing:'cubic-bezier(.6,0,.8,.6)'},{transform:`translateY(${py}px) ${bas}`}],{duration:820,fill:'forwards'}).finished.then(()=>tPiko.animate([{transform:'none'},{transform:'scale(1.14,.82)',offset:.3},{transform:'scale(.96,1.05)',offset:.65},{transform:'none'}],{duration:560,easing:'ease-in-out'})).catch(()=>{});
+    await glas([{transform:'none',opacity:1,easing:'cubic-bezier(.5,0,.8,.5)'},{transform:`translate(${dx*.25}px,${dy*.35-20}px) scale(.55)`,opacity:1,offset:.45,easing:'cubic-bezier(.3,.3,.3,1)'},{transform:`translate(${dx}px,${dy}px) scale(${b.width/a.width})`,opacity:1}],{duration:760,fill:'forwards'}).finished.catch(()=>{});
+    glasO(0);glas([{opacity:0},{opacity:0}],{duration:1,fill:'forwards'});
+    box.animate([{transform:'scale(.8)'},{transform:'scale(1.3)',offset:.35},{transform:'scale(.93)',offset:.68},{transform:'none'}],{duration:620,easing:'ease-in-out'});stänk(b.x+b.width/2,b.y+b.height/2,8,120,46);ringar(box,2);
+  }else{glasO(0);tv.fri=true;$('o-p').style.opacity=0}
+  autoLjud('tick');K.classList.add('ok');$('t-n').textContent=alla?'Alla pass klara!':'Bra jobbat!';$('t-w').textContent=alla?'Nu är du redo':'Passet är avbockat';M.classList.add('slut');
+  const e2=get(e.id),ok=!!e2&&save(e.id,{...e2,sessions:e2.sessions.map(q=>q.id===s.id?{...q,min,done:true,doneAt:dag}:q)});
+  if(ok)setTimeout(()=>{K.querySelector('.bar i').style.width=(k+1)/n*100+'%';$('kn').textContent=`${k+1} av ${n} pluggpass klara`},fri?0:420);
+  const g=summa(gjort()).n;if(steg(g)>steg(g-1)){klä($('o-p'),g);if(!fri)setTimeout(()=>autoLjud('växa'),500)}
+  await Promise.race([wait(3400),new Promise(r=>tapp=r)]);tapp=null;
+  if(ok)tBort();else T&&(T.v=0);
+  slut=false;tStäng();setTimeout(()=>{glasO('');$('o-p').style.opacity='';if(ok){mood('happy',4200);say(alla?`Alla pass till ${e.subject} är klara!`:nästa(BERÖM),4600)}},still.matches?0:320);
+}
+setInterval(tKoll,250);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){tKoll();if(!$('tim').hidden)tKör()}});
+$('tim').addEventListener('click',()=>tapp?.());
+addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('tim').hidden&&!$('sheet').open)tMin()});
+
 const in_=()=>{const V=$('view');V.className='';V.offsetWidth;V.className='enter';fram($('nav'),[{transform:'translateY(90px)',opacity:0},{transform:'none',opacity:1}],800,150,'cubic-bezier(.2,.8,.2,1)').onfinish=e=>e.target.cancel()};
 const introUt=()=>{if(intro.dataset.x)return;intro.dataset.x=1;in_();intro.animate([{opacity:1},{opacity:0}],{duration:320,easing:'ease-out',fill:'forwards'}).onfinish=()=>intro.remove()};
 if(still.matches)intro.remove();else introStart();
