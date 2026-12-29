@@ -32,7 +32,7 @@ export function attSkicka(prov,nu,tz){
       if(s.done){senast=Math.max(senast,Number(new Date(s.doneAt||start))||0);continue}
       if(s.date<idag&&e.date>=idag)missade.push(start);
       // 2. En timme före passet. Skickas inte om det redan gått en timme sedan start.
-      lägg(`s-${s.id}-${s.date}-${kl}`,start-TIMME,`Plugga ${e.subject} kl. ${kl}`,s.what||`Piko väntar på dig. ${s.min||45} minuter.`,2*TIMME);
+      lägg(`s-${s.id}-${s.date}-${kl}`,start-TIMME,nu<start?`Pluggpass snart: ${e.subject}`:`Dags för pluggpass: ${e.subject}`,`${nu<start?'Det börjar':'Det började'} kl. ${kl}.${s.what?' '+s.what:''}`,2*TIMME);
     }
   }
   // 3. Ledsen Piko: missade pass och inget avbockat på flera dagar. En gång per tyst period, kl. 16.
